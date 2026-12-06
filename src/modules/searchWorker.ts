@@ -5,6 +5,7 @@ type TextRequest = {
 }
 
 type ImageRequest = {
+  onProgress: (status: string) => void
   resolve: (embedding: number[]) => void
   reject: (error: Error) => void
 }
@@ -16,6 +17,7 @@ interface SearchItem {
 
 let worker: Worker | null = null
 let textRequest: TextRequest | null = null
+let textQueue = Promise.resolve()
 let imageRequest: ImageRequest | null = null
 
 const rejectAll = (error: Error) => {
@@ -37,6 +39,16 @@ const getWorker = (): Worker => {
       if (textRequest && typeof data?.progress === 'number') {
         textRequest.onProgress(Math.round(data.progress))
       }
+      return
+    }
+
+    if (type === 'image_progress') {
+      const status = data?.status === 'processing'
+        ? 'Обрабатываю фото…'
+        : typeof data?.progress === 'number'
+          ? `Загрузка модели для фото ${Math.round(data.progress)}%…`
+          : 'Загружаю модель для фото…'
+      imageRequest?.onProgress(status)
       return
     }
 
@@ -69,14 +81,45 @@ const getWorker = (): Worker => {
 export const requestTextEmbeddings = (
   items: SearchItem[],
   onProgress: (progress: number) => void,
-): Promise<Record<number, number[]>> =>
-  new Promise((resolve, reject) => {
-    textRequest = { resolve, reject, onProgress }
-    getWorker().postMessage({ type: 'init', data: items })
-  })
+): Promise<Record<number, number[]>> => {
+  const request = textQueue.then(
+    () =>
+      new Promise<Record<number, number[]>>((resolve, reject) => {
+        textRequest = { resolve, reject, onProgress }
+        getWorker().postMessage({ type: 'init', data: items })
+      }),
+  )
+  textQueue = request.then(() => undefined, () => undefined)
+  return request
+}
 
-export const requestImageEmbedding = (file: File): Promise<number[]> =>
+export const requestImageEmbedding = (
+  file: File,
+  onProgress: (status: string) => void,
+): Promise<number[]> =>
   new Promise((resolve, reject) => {
-    imageRequest = { resolve, reject }
-    getWorker().postMessage({ type: 'image', data: file })
+    if (imageRequest) {
+      reject(new Error('Поиск по фото уже выполняется'))
+      return
+    }
+
+    const activeWorker = getWorker()
+    const timeout = setTimeout(() => {
+      activeWorker.terminate()
+      worker = null
+      rejectAll(new Error('Модель не ответила за три минуты. Повторите поиск.'))
+    }, 180_000)
+
+    imageRequest = {
+      onProgress,
+      resolve: (embedding) => {
+        clearTimeout(timeout)
+        resolve(embedding)
+      },
+      reject: (error) => {
+        clearTimeout(timeout)
+        reject(error)
+      },
+    }
+    activeWorker.postMessage({ type: 'image', data: file })
   })

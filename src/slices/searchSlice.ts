@@ -10,6 +10,7 @@ export interface TextEmbedding {
 
 interface SearchState {
   textEmbeddings: Record<number, TextEmbedding>
+  pendingRequests: number
   loading: boolean
   progress: number
   error: string | null
@@ -17,10 +18,13 @@ interface SearchState {
 
 const initialState: SearchState = {
   textEmbeddings: {},
+  pendingRequests: 0,
   loading: false,
   progress: 0,
   error: null,
 }
+
+let textQueue = Promise.resolve()
 
 export const loadTextEmbeddings = createAsyncThunk<
   { items: Array<{ id: number; description: string }>; embeddings: Record<number, number[]> },
@@ -28,23 +32,30 @@ export const loadTextEmbeddings = createAsyncThunk<
   { state: RootState; rejectValue: string }
 >(
   'search/loadTextEmbeddings',
-  async (items, { dispatch, rejectWithValue }) => {
-    try {
-      const embeddings = await requestTextEmbeddings(items, (progress) => {
+  async (items, { dispatch, getState, rejectWithValue }) => {
+    const request = textQueue.then(async () => {
+      const cached = getState().search.textEmbeddings
+      const missing = items.filter((item) => cached[item.id]?.description !== item.description)
+      if (!missing.length) return { items: missing, embeddings: {} }
+
+      const embeddings = await requestTextEmbeddings(missing, (progress) => {
         dispatch(setSearchProgress(progress))
       })
-      return { items, embeddings }
+      return { items: missing, embeddings }
+    })
+    // Ожидаем запись результата в Redux перед следующим чтением кэша.
+    let releaseQueue!: () => void
+    textQueue = new Promise<void>((resolve) => { releaseQueue = resolve })
+    try {
+      return await request
     } catch (error) {
       return rejectWithValue(
         error instanceof Error ? error.message : 'Не удалось загрузить модель поиска',
       )
+    } finally {
+      // fulfilled/rejected обрабатываются после возврата из payloadCreator.
+      setTimeout(releaseQueue, 0)
     }
-  },
-  {
-    condition: (items, { getState }) => {
-      const cached = getState().search.textEmbeddings
-      return items.some((item) => cached[item.id]?.description !== item.description)
-    },
   },
 )
 
@@ -59,12 +70,14 @@ const searchSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(loadTextEmbeddings.pending, (state) => {
+        state.pendingRequests += 1
         state.loading = true
         state.progress = 0
         state.error = null
       })
       .addCase(loadTextEmbeddings.fulfilled, (state, action) => {
-        state.loading = false
+        state.pendingRequests -= 1
+        state.loading = state.pendingRequests > 0
         state.progress = 100
 
         action.payload.items.forEach((item) => {
@@ -77,7 +90,8 @@ const searchSlice = createSlice({
         })
       })
       .addCase(loadTextEmbeddings.rejected, (state, action) => {
-        state.loading = false
+        state.pendingRequests -= 1
+        state.loading = state.pendingRequests > 0
         state.error = action.payload ?? 'Не удалось загрузить модель поиска'
       })
   },

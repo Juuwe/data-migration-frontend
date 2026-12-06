@@ -42,27 +42,34 @@ class ClipService {
   static processor: any = null
   static textModel: any = null
   static visionModel: any = null
+  private static textInitialization: Promise<void> | null = null
 
   static async initText(progressCallback?: (data: unknown) => void) {
-    if (!this.tokenizer) {
-      const options = { device: 'wasm', dtype: 'q8' } as const
+    this.textInitialization ??= this.loadText(progressCallback).catch((error) => {
+      this.textInitialization = null
+      throw error
+    })
+    await this.textInitialization
+  }
 
-      this.tokenizer = await AutoTokenizer.from_pretrained(MODEL_ID, {
-        progress_callback: progressCallback,
-      })
-      this.processor = await AutoProcessor.from_pretrained(MODEL_ID, {
-        progress_callback: progressCallback,
-      })
-      this.textModel = IS_SIGLIP
-        ? await SiglipTextModel.from_pretrained(MODEL_ID, {
-            ...options,
-            progress_callback: progressCallback,
-          })
-        : await CLIPTextModelWithProjection.from_pretrained(MODEL_ID, {
-            ...options,
-            progress_callback: progressCallback,
-          })
-    }
+  private static async loadText(progressCallback?: (data: unknown) => void) {
+    const options = { device: 'wasm', dtype: 'q8' } as const
+
+    this.tokenizer = await AutoTokenizer.from_pretrained(MODEL_ID, {
+      progress_callback: progressCallback,
+    })
+    this.processor = await AutoProcessor.from_pretrained(MODEL_ID, {
+      progress_callback: progressCallback,
+    })
+    this.textModel = IS_SIGLIP
+      ? await SiglipTextModel.from_pretrained(MODEL_ID, {
+          ...options,
+          progress_callback: progressCallback,
+        })
+      : await CLIPTextModelWithProjection.from_pretrained(MODEL_ID, {
+          ...options,
+          progress_callback: progressCallback,
+        })
   }
 
   static async initVision(progressCallback?: (data: unknown) => void) {
@@ -113,23 +120,20 @@ workerScope.addEventListener('message', async (event: MessageEvent) => {
     }
 
     if (type === 'image') {
-      await ClipService.initVision((message) => {
-        workerScope.postMessage({ type: 'progress', data: message })
-      })
+      const reportProgress = (message: unknown) =>
+        workerScope.postMessage({ type: 'image_progress', data: message })
+      await ClipService.initText(reportProgress)
+      await ClipService.initVision(reportProgress)
+      workerScope.postMessage({ type: 'image_progress', data: { status: 'processing' } })
 
-      const imageUrl = URL.createObjectURL(data as File)
-      try {
-        const image = await RawImage.read(imageUrl)
-        const imageInputs = await ClipService.processor(image)
-        const output = await ClipService.visionModel(imageInputs)
-        const imageOutput = IS_SIGLIP ? output.pooler_output : output.image_embeds
-        workerScope.postMessage({
-          type: 'image_embedding_ready',
-          data: Array.from(imageOutput.data as Float32Array),
-        })
-      } finally {
-        URL.revokeObjectURL(imageUrl)
-      }
+      const image = await RawImage.read(data as File)
+      const imageInputs = await ClipService.processor(image)
+      const output = await ClipService.visionModel(imageInputs)
+      const imageOutput = IS_SIGLIP ? output.pooler_output : output.image_embeds
+      workerScope.postMessage({
+        type: 'image_embedding_ready',
+        data: Array.from(imageOutput.data as Float32Array),
+      })
     }
   } catch (error) {
     workerScope.postMessage({

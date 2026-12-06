@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 
 import { cosineSimilarity } from '../modules/math'
 import { getEnglishDescription } from '../modules/searchDescriptions'
@@ -12,7 +12,7 @@ export interface SearchableMethod extends MigrationMethod {
   isVisible: boolean
 }
 
-export const SIMILARITY_THRESHOLD = 0.55
+export const SIMILARITY_THRESHOLD = 0.05
 
 export const MAX_RESULTS = 5
 
@@ -25,49 +25,20 @@ export const useServiceImageSearch = (methods: MigrationMethod[]) => {
 
   const [imageEmbedding, setImageEmbedding] = useState<number[] | null>(null)
   const [imageUrl, setImageUrl] = useState<string | null>(null)
+  const [imageStatus, setImageStatus] = useState<string | null>(null)
   const [imageError, setImageError] = useState<string | null>(null)
 
-  const searchItems = useMemo(
-    () =>
-      methods.map((method) => ({
-        id: method.id,
-        description: getEnglishDescription(method.description_en),
-      })),
-    [methods],
-  )
-
-  const itemsKey = useMemo(
-    () => searchItems.map((item) => `${item.id}:${item.description}`).join('|'),
-    [searchItems],
-  )
-
-  useEffect(() => {
-    if (!itemsKey) return
-    dispatch(loadTextEmbeddings(searchItems))
-  }, [dispatch, itemsKey, searchItems])
-
-  const ready =
-    !loading && !searchError && searchItems.every(
-      (item) => textEmbeddings[item.id]?.description === item.description,
-    )
+  const ready = !loading && !imageStatus
 
   const results = useMemo(() => {
     if (!imageEmbedding) {
       return methods.map((method) => ({ ...method, score: 0, isVisible: true }))
     }
 
-    const scored = methods.map((method) => {
-      const cached = textEmbeddings[method.id]
-      const cosine = cached ? cosineSimilarity(imageEmbedding, cached.embedding) : 0
-      return { method, cosine: Math.max(0, cosine) }
-    })
-
-    const best = Math.max(...scored.map((item) => item.cosine), 0)
-    if (best <= 0) return []
-
-    return scored
-      .map(({ method, cosine }) => {
-        const score = cosine / best
+    return methods
+      .filter((method) => textEmbeddings[method.id]?.description === getEnglishDescription(method.description_en))
+      .map((method) => {
+        const score = cosineSimilarity(imageEmbedding, textEmbeddings[method.id].embedding)
         return { ...method, score, isVisible: score >= SIMILARITY_THRESHOLD }
       })
       .filter((method) => method.isVisible)
@@ -75,7 +46,9 @@ export const useServiceImageSearch = (methods: MigrationMethod[]) => {
       .slice(0, MAX_RESULTS)
   }, [imageEmbedding, methods, textEmbeddings])
 
-  const searchByImage = async (file: File) => {
+  const searchByImage = async (file: File, candidates: MigrationMethod[] = methods) => {
+    if (imageStatus) return
+    setImageStatus('Подготавливаю описания…')
     setImageError(null)
     setImageEmbedding(null)
     setImageUrl((previous) => {
@@ -84,9 +57,16 @@ export const useServiceImageSearch = (methods: MigrationMethod[]) => {
     })
 
     try {
-      setImageEmbedding(await requestImageEmbedding(file))
+      await dispatch(loadTextEmbeddings(candidates.map((method) => ({
+        id: method.id,
+        description: getEnglishDescription(method.description_en),
+      })))).unwrap()
+      setImageStatus('Загружаю модель для фото…')
+      setImageEmbedding(await requestImageEmbedding(file, setImageStatus))
     } catch (error) {
       setImageError(error instanceof Error ? error.message : 'Не удалось обработать изображение')
+    } finally {
+      setImageStatus(null)
     }
   }
 
@@ -106,6 +86,7 @@ export const useServiceImageSearch = (methods: MigrationMethod[]) => {
     error: searchError ?? imageError,
     imageUrl,
     imageEmbedding,
+    imageStatus,
     threshold: SIMILARITY_THRESHOLD,
     topK: MAX_RESULTS,
     searchByImage,

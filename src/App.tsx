@@ -7,22 +7,19 @@ import { GridPage } from './pages/GridPage/GridPage'
 import { LoginPage } from './pages/LoginPage/LoginPage'
 import { ROUTES } from './Routes'
 import { IS_TAURI } from './modules/tauriConfig'
-import { NativeApp } from './native/NativeApp'
 
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
 
 function App() {
-  if (IS_TAURI) return <NativeApp />
-
   return (
     <BrowserRouter basename={basename}>
       <Routes>
         <Route element={<AppLayout />}>
           <Route index element={<Navigate to={ROUTES.FEED} replace />} />
           <Route path={ROUTES.FEED} element={<FeedPage />} />
-          <Route path={ROUTES.ADD} element={<AddPage />} />
+          {!IS_TAURI && <Route path={ROUTES.ADD} element={<AddPage />} />}
           <Route path={ROUTES.GRID} element={<GridPage />} />
-          <Route path={ROUTES.LOGIN} element={<LoginPage />} />
+          {!IS_TAURI && <Route path={ROUTES.LOGIN} element={<LoginPage />} />}
           <Route path="*" element={<Navigate to={ROUTES.GRID} replace />} />
         </Route>
       </Routes>

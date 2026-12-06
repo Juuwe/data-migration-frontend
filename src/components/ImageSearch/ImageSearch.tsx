@@ -4,6 +4,7 @@ import './ImageSearch.css'
 
 interface Props {
   ready: boolean
+  busy: boolean
   progress: number
   imageUrl: string | null
   threshold: number
@@ -17,6 +18,7 @@ interface Props {
 // поэтому в интерфейсе они только отображаются.
 export const ImageSearch: FC<Props> = ({
   ready,
+  busy,
   progress,
   imageUrl,
   threshold,
@@ -68,7 +70,7 @@ export const ImageSearch: FC<Props> = ({
           Поиск по фото
         </span>
         {preview ? (
-          <button type="button" className="image-search-reset" onClick={handleReset}>
+          <button type="button" className="image-search-reset" onClick={handleReset} disabled={busy}>
             Сбросить
           </button>
         ) : null}

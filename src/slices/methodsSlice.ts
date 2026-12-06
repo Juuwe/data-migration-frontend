@@ -1,10 +1,12 @@
 import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit'
+import { invoke } from '@tauri-apps/api/core'
 
 import { api } from '../api'
+import type { SerializerFeedResponse } from '../api/Api'
 import { toFeedMethod, toMigrationMethod } from '../modules/adapters'
 import { getRequestErrorMessage, isBackendUnavailable } from '../modules/apiError'
 import { IS_STATIC_MODE } from '../modules/env'
-import { IS_TAURI } from '../modules/tauriConfig'
+import { IS_TAURI, TAURI_API_BASE } from '../modules/tauriConfig'
 import { getMockFeedMethod, getMockMethods } from '../modules/methodsApi'
 import { DEFAULT_MAX_TIME, DEFAULT_MIN_TIME } from '../modules/mock'
 import type { FeedMethod, GridResponse, MigrationMethod } from '../modules/types'
@@ -118,11 +120,15 @@ export const getFeedMethod = createAsyncThunk<
   }
 
   try {
-    const response = await api.api.methodsFeedList({
-      id: methodId,
-      next: next ? true : undefined,
-    })
-    return response.data.method ? toFeedMethod(response.data.method) : null
+    // Нативный клиент сохраняет cookie ленты между запросами WebView.
+    const data = IS_TAURI
+      ? await invoke<SerializerFeedResponse>('load_feed', {
+          apiBase: TAURI_API_BASE,
+          id: methodId,
+          next,
+        })
+      : (await api.api.methodsFeedList({ id: methodId, next: next ? true : undefined })).data
+    return data.method ? toFeedMethod(data.method) : null
   } catch (error) {
     if (!IS_TAURI && !user.isAuthenticated && isBackendUnavailable(error)) {
       return getMockFeedMethod(id, next)?.method ?? null

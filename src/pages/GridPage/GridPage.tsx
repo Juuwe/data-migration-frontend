@@ -54,6 +54,7 @@ export const GridPage: FC = () => {
     (state) => state.methods.grid,
   )
   const isAuthenticated = useAppSelector((state) => state.user.isAuthenticated)
+  const [submitting, setSubmitting] = useState(false)
   const [photoFile, setPhotoFile] = useState<File | null>(null)
   const imageSearch = useServiceImageSearch(methods)
   const isImageSearchActive = Boolean(imageSearch.imageEmbedding)
@@ -90,9 +91,28 @@ export const GridPage: FC = () => {
   }
 
   // Одна кнопка «Найти» применяет и фильтр по времени, и поиск по фото (если выбрано).
-  const handleSubmit = () => {
-    handleSearch()
-    if (photoFile) imageSearch.searchByImage(photoFile)
+  const handleSubmit = async () => {
+    if (loading || submitting || imageSearch.imageStatus) return
+    if (!photoFile) {
+      handleSearch()
+      return
+    }
+
+    setSubmitting(true)
+    try {
+      dispatch(setCurrentPage(1))
+      const response = await dispatch(getMethods()).unwrap()
+      setSearchParams({
+        min_time: formatTimeParam(filters.minTime),
+        max_time: formatTimeParam(filters.maxTime),
+        page: '1',
+      })
+      await imageSearch.searchByImage(photoFile, response.methods)
+    } catch {
+      // Ошибка загрузки каталога отображается из Redux.
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   const handlePageChange = (nextPage: number) => {
@@ -124,11 +144,11 @@ export const GridPage: FC = () => {
             setMinTime={(value) => dispatch(setMinTime(value))}
             setMaxTime={(value) => dispatch(setMaxTime(value))}
             onSubmit={handleSubmit}
-            loading={loading}
+            loading={loading || submitting}
           />
 
           <ImageSearch
-            ready={imageSearch.ready}
+            ready={imageSearch.ready && !submitting}
             progress={imageSearch.progress}
             imageUrl={imageSearch.imageUrl}
             threshold={imageSearch.threshold}
@@ -136,6 +156,7 @@ export const GridPage: FC = () => {
             error={imageSearch.error}
             onFile={setPhotoFile}
             onReset={imageSearch.resetSearch}
+            busy={submitting || Boolean(imageSearch.imageStatus)}
           />
         </div>
 
@@ -145,8 +166,14 @@ export const GridPage: FC = () => {
               Похожих услуг по фото: {imageSearch.results.length}
             </span>
           ) : null}
-          <Button className="filter-submit" type="button" onClick={handleSubmit} disabled={loading}>
-            Найти
+          <Button
+            className="filter-submit"
+            type="button"
+            onClick={handleSubmit}
+            disabled={loading || submitting || Boolean(imageSearch.imageStatus)}
+            aria-live="polite"
+          >
+            {imageSearch.imageStatus ?? (submitting ? 'Загружаю карточки…' : 'Найти')}
           </Button>
         </div>
       </div>
@@ -172,7 +199,7 @@ export const GridPage: FC = () => {
         ) : (
           <p className="no-data">
             {isImageSearchActive
-              ? 'По изображению ничего не найдено. Попробуйте другое фото: порог сходства 0.55, TopK 5.'
+              ? `По изображению ничего не найдено. Порог сходства ${imageSearch.threshold.toFixed(2)}, TopK ${imageSearch.topK}.`
               : 'Услуги миграции не найдены'}
           </p>
         )}
