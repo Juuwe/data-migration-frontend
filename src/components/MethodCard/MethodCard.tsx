@@ -42,7 +42,7 @@ export const MethodCard: FC<Props> = ({
           <span>{likes_count}</span>
         </div>
         {score !== undefined ? (
-          <div className="card-score-badge">Сходство {score.toFixed(3)}</div>
+          <div className="card-score-badge">Сходство {(score * 100).toFixed(0)}%</div>
         ) : null}
       </div>
       <h3 className="card-title">{title}</h3>

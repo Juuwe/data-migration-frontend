@@ -68,10 +68,10 @@
 }
 
 .image-search-params {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 64px;
-  gap: 12px;
-  align-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
 }
 
 .image-search-param {
@@ -88,7 +88,7 @@
   display: flex;
   gap: 8px;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   min-width: 0;
 }
 
