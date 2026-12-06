@@ -12,7 +12,7 @@ export interface SearchableMethod extends MigrationMethod {
   isVisible: boolean
 }
 
-export const SIMILARITY_THRESHOLD = 0.05
+export const SIMILARITY_THRESHOLD = 0.06
 
 export const MAX_RESULTS = 5
 

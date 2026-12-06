@@ -1,0 +1,165 @@
+{
+  "model": "Xenova/siglip-base-patch16-224",
+  "dtype": "q8",
+  "pageSize": 10,
+  "cards": [
+    {
+      "id": 14,
+      "title": "Физическая миграция",
+      "description_en": "A portable USB hard drive for data transfer.",
+      "previous_description_en": "Data migration using physical storage devices."
+    },
+    {
+      "id": 5,
+      "title": "Потоковая миграция",
+      "description_en": "Ethernet cables for continuous data transfer.",
+      "previous_description_en": "Continuous data migration without downtime."
+    },
+    {
+      "id": 7,
+      "title": "Репликация данных",
+      "description_en": "Network switches linking replica servers.",
+      "previous_description_en": "Continuous replication between data systems."
+    },
+    {
+      "id": 6,
+      "title": "Аудит и валидация",
+      "description_en": "Engineer checking migrated data on a laptop.",
+      "previous_description_en": "Migration audit and data validation."
+    },
+    {
+      "id": 4,
+      "title": "Миграция без простоя",
+      "description_en": "Server racks kept online during data migration.",
+      "previous_description_en": "Data migration with no service downtime."
+    },
+    {
+      "id": 16,
+      "title": "Офлайн-миграция",
+      "description_en": "Hard disk drives used for offline data transfer.",
+      "previous_description_en": "Offline batch migration during scheduled downtime."
+    },
+    {
+      "id": 18,
+      "title": "Резервная площадка",
+      "description_en": "Backup servers and storage at a recovery site.",
+      "previous_description_en": "Data replication to a disaster recovery site."
+    },
+    {
+      "id": 15,
+      "title": "Гибридная миграция",
+      "description_en": "Server racks and drives for hybrid data migration.",
+      "previous_description_en": "Hybrid online and offline data migration."
+    },
+    {
+      "id": 20,
+      "title": "Миграция ЦОД",
+      "description_en": "Server racks and cabling in a data center.",
+      "previous_description_en": "Data migration between data centers."
+    },
+    {
+      "id": 3,
+      "title": "Синхронизация архивов",
+      "description_en": "Backup tapes and hard drives for archive sync.",
+      "previous_description_en": "Archive transfer with data integrity checks."
+    },
+    {
+      "id": 23,
+      "title": "Контроль качества",
+      "description_en": "Computer screens comparing source and copied data.",
+      "previous_description_en": "Quality checks on migrated data."
+    },
+    {
+      "id": 2,
+      "title": "Проверка совместимости",
+      "description_en": "Laptop comparing database schemas before transfer.",
+      "previous_description_en": "Schema compatibility before data migration."
+    },
+    {
+      "id": 19,
+      "title": "Планирование перехода",
+      "description_en": "Engineer planning server migration on a laptop.",
+      "previous_description_en": "Planning data migration stages and milestones."
+    },
+    {
+      "id": 11,
+      "title": "Преобразование схемы",
+      "description_en": "Database tables on a screen during schema mapping.",
+      "previous_description_en": "Database schema and field transformation."
+    },
+    {
+      "id": 22,
+      "title": "Проверка отката",
+      "description_en": "Backup hard drive for restoring migrated data.",
+      "previous_description_en": "Testing rollback after a migration failure."
+    },
+    {
+      "id": 12,
+      "title": "ETL-миграция",
+      "description_en": "Laptop showing data tables for an ETL migration.",
+      "previous_description_en": "Data migration with ETL transformation."
+    },
+    {
+      "id": 24,
+      "title": "Тестовый перенос",
+      "description_en": "Laptop testing a small database transfer.",
+      "previous_description_en": "Trial data migration before the main transfer."
+    },
+    {
+      "id": 10,
+      "title": "Очистка данных",
+      "description_en": "Spreadsheet rows on a laptop for data cleaning.",
+      "previous_description_en": "Data cleansing and duplicate removal."
+    }
+  ],
+  "samples": [
+    {
+      "file": "server-front.jpg",
+      "name": "server-front",
+      "relevant": true,
+      "source": "https://commons.wikimedia.org/wiki/File:Floridaserversfront1.jpg"
+    },
+    {
+      "file": "server-back.jpg",
+      "name": "server-back",
+      "relevant": true,
+      "source": "https://commons.wikimedia.org/wiki/File:Knams-15-knsq-15.jpg"
+    },
+    {
+      "file": "disk-open.jpg",
+      "name": "disk-open",
+      "relevant": true,
+      "source": "https://commons.wikimedia.org/wiki/File:Laptop-hard-drive-exposed.jpg"
+    },
+    {
+      "file": "external-disk.jpg",
+      "name": "external-disk",
+      "relevant": true,
+      "source": "https://commons.wikimedia.org/wiki/File:Western_Digital_WDBPCK0010BBK-EESN_external_hard_drive.jpg"
+    },
+    {
+      "file": "img29.jpg",
+      "name": "landscape-snow",
+      "relevant": false,
+      "source": "Windows Web wallpaper, local installation"
+    },
+    {
+      "file": "img102.jpg",
+      "name": "landscape-sunset",
+      "relevant": false,
+      "source": "Windows Web wallpaper, local installation"
+    },
+    {
+      "file": "img100.jpg",
+      "name": "landscape-beach",
+      "relevant": false,
+      "source": "Windows Web wallpaper, local installation"
+    },
+    {
+      "file": "img103.jpg",
+      "name": "landscape-cave",
+      "relevant": false,
+      "source": "Windows Web wallpaper, local installation"
+    }
+  ]
+}
