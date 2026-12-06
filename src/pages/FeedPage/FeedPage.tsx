@@ -90,16 +90,22 @@ export const FeedPage: FC = () => {
 
       <div className="action-buttons-group">
         <div className="action-item">
-          <button
-            type="button"
-            className={`circle-btn like-btn ${method.is_liked ? 'is-liked' : ''}`}
-            aria-label={method.is_liked ? 'Снять лайк' : 'Нравится'}
-            aria-pressed={method.is_liked}
-            disabled={loading || IS_TAURI}
-            onClick={handleLike}
-          >
-            <i className={`bi ${method.is_liked ? 'bi-heart-fill' : 'bi-heart'} action-icon`}></i>
-          </button>
+          {IS_TAURI ? (
+            <div className="circle-btn" aria-label="Нравится">
+              <i className="bi bi-heart-fill action-icon"></i>
+            </div>
+          ) : (
+            <button
+              type="button"
+              className={`circle-btn like-btn ${method.is_liked ? 'is-liked' : ''}`}
+              aria-label={method.is_liked ? 'Снять лайк' : 'Нравится'}
+              aria-pressed={method.is_liked}
+              disabled={loading}
+              onClick={handleLike}
+            >
+              <i className={`bi ${method.is_liked ? 'bi-heart-fill' : 'bi-heart'} action-icon`}></i>
+            </button>
+          )}
           <span className="action-label">{method.likes_count}</span>
         </div>
 

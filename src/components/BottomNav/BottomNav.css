@@ -76,3 +76,12 @@
   opacity: 0.4;
   cursor: not-allowed;
 }
+
+.bottom-nav.lab5-nav {
+  bottom: 14px;
+  width: 398px;
+}
+
+.lab5-nav .nav-item:not(.active):hover {
+  background: transparent;
+}

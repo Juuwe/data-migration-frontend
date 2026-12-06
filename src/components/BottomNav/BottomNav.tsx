@@ -17,6 +17,7 @@ interface NavItem {
   icon: string
   to: string
   active: boolean
+  disabled?: boolean
 }
 
 export const BottomNav: FC = () => {
@@ -36,16 +37,13 @@ export const BottomNav: FC = () => {
       to: ROUTES.FEED,
       active: location.pathname === ROUTES.FEED,
     },
-    ...(!IS_TAURI
-      ? [
-          {
-            key: 'ADD' as const,
-            icon: 'bi-plus-square',
-            to: isAuthenticated ? ROUTES.ADD : ROUTES.LOGIN,
-            active: location.pathname === ROUTES.ADD,
-          },
-        ]
-      : []),
+    {
+      key: 'ADD',
+      icon: 'bi-plus-square',
+      to: isAuthenticated ? ROUTES.ADD : ROUTES.LOGIN,
+      active: location.pathname === ROUTES.ADD,
+      disabled: IS_TAURI,
+    },
     {
       key: 'GRID',
       icon: 'bi-grid',
@@ -54,12 +52,13 @@ export const BottomNav: FC = () => {
     },
   ]
 
-  if (!IS_TAURI && !isAuthenticated) {
+  if (IS_TAURI || !isAuthenticated) {
     items.push({
       key: 'LOGIN',
       icon: 'bi-box-arrow-in-right',
       to: ROUTES.LOGIN,
       active: location.pathname === ROUTES.LOGIN,
+      disabled: IS_TAURI,
     })
   }
 
@@ -84,8 +83,13 @@ export const BottomNav: FC = () => {
   }
 
   return (
-    <nav className="bottom-nav">
-      {items.map(({ key, icon, to, active }) => (
+    <nav className={`bottom-nav ${IS_TAURI ? 'lab5-nav' : ''}`}>
+      {items.map(({ key, icon, to, active, disabled }) => disabled ? (
+        <span key={key} className="nav-item disabled" aria-disabled="true">
+          <i className={`bi ${icon} nav-icon`} aria-hidden="true"></i>
+          <span className="nav-label">{ROUTE_LABELS[key]}</span>
+        </span>
+      ) : (
         <Link
           key={key}
           to={to}
@@ -97,7 +101,7 @@ export const BottomNav: FC = () => {
         </Link>
       ))}
 
-      {isAuthenticated ? (
+      {!IS_TAURI && isAuthenticated ? (
         <button
           type="button"
           className="nav-item nav-item-button"
