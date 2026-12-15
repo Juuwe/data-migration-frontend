@@ -10,7 +10,7 @@ import { IS_TAURI, TAURI_API_BASE } from '../modules/migrationMethodsTauriConfig
 import { getMockFeedMethod, getMockMethods } from '../modules/migrationMethodsApi'
 import { DEFAULT_MAX_TIME, DEFAULT_MIN_TIME } from '../modules/migrationMethodsMock'
 import type { FeedMethod, GridResponse, MigrationMethod } from '../modules/migrationMethodTypes'
-import type { RootState } from '../store'
+import type { RootState } from '../migrationMethodsStore'
 
 interface MethodsState {
   filters: {

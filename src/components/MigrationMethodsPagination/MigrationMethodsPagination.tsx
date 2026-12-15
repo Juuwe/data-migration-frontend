@@ -1,7 +1,7 @@
 import type { FC } from 'react'
 import { Pagination as BootstrapPagination } from 'react-bootstrap'
 
-import './Pagination.css'
+import './MigrationMethodsPagination.css'
 
 interface Props {
   currentPage: number
@@ -29,7 +29,7 @@ const pageItems = (currentPage: number, totalPages: number): PageItem[] => {
   return paginationItems
 }
 
-export const Pagination: FC<Props> = ({
+export const MigrationMethodsPagination: FC<Props> = ({
   currentPage,
   totalPages,
   onPageChange,
