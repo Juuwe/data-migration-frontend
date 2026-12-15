@@ -3,8 +3,8 @@ import { Alert, Button, Form } from 'react-bootstrap'
 import { Navigate, useNavigate } from 'react-router-dom'
 
 import { MigrationMethodsLoginSkeleton } from '../../components/MigrationMethodsSkeletons/MigrationMethodsSkeletons'
-import { getHttpStatus } from '../../modules/migrationMethodApiError'
-import { loginRequest } from '../../modules/migrationMethodAuthApi'
+import { getMigrationMethodsHttpStatus } from '../../modules/migrationMethodApiError'
+import { loginToMigrationMethods } from '../../modules/migrationMethodAuthApi'
 import { saveSession } from '../../modules/migrationMethodAuthStorage'
 import { useAppDispatch, useAppSelector } from '../../modules/migrationMethodsHooks'
 import { ROUTES } from '../../MigrationMethodsRoutes'
@@ -14,7 +14,7 @@ import { setAuthError, setAuthLoading, setUser } from '../../slices/migrationMet
 import './MigrationMethodsLoginPage.css'
 
 const getLoginErrorMessage = (error: unknown): string => {
-  const status = getHttpStatus(error)
+  const status = getMigrationMethodsHttpStatus(error)
 
   if (status === 401) return 'Неверный email или пароль'
   if (status === 400) return 'Проверьте email и пароль'
@@ -45,7 +45,7 @@ export const MigrationMethodsLoginPage: FC = () => {
 
     try {
       const credentials = { email: email.trim(), password }
-      const tokens = await loginRequest(credentials)
+      const tokens = await loginToMigrationMethods(credentials)
       if (!tokens.access_token) {
         throw new Error('Сервер не вернул access-токен')
       }

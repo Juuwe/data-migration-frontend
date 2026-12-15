@@ -1,7 +1,7 @@
 import type { FC } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 
-import { logoutRequest } from '../../modules/migrationMethodAuthApi'
+import { logoutFromMigrationMethods } from '../../modules/migrationMethodAuthApi'
 import { clearSession, getAccessToken } from '../../modules/migrationMethodAuthStorage'
 import { useAppDispatch, useAppSelector } from '../../modules/migrationMethodsHooks'
 import { ROUTES, ROUTE_LABELS } from '../../MigrationMethodsRoutes'
@@ -61,7 +61,7 @@ export const MigrationMethodsNavigation: FC = () => {
     try {
       const token = getAccessToken()
       if (token) {
-        await logoutRequest(token)
+        await logoutFromMigrationMethods(token)
       }
     } catch {
       // Даже если сервер недоступен, локальное состояние нужно очистить.

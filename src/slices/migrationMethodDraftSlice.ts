@@ -2,7 +2,7 @@ import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/tool
 
 import { api } from '../api'
 import { toMigrationMethod } from '../modules/migrationMethodAdapters'
-import { getHttpStatus, getRequestErrorMessage } from '../modules/migrationMethodApiError'
+import { getMigrationMethodsHttpStatus, getMigrationMethodsRequestErrorMessage } from '../modules/migrationMethodApiError'
 import type { MigrationMethod } from '../modules/migrationMethodTypes'
 
 interface DraftState {
@@ -29,10 +29,10 @@ export const getDraft = createAsyncThunk<
     return response.data.draft ? toMigrationMethod(response.data.draft) : null
   } catch (error) {
     // 404 означает, что черновика ещё нет.
-    if (getHttpStatus(error) === 404) {
+    if (getMigrationMethodsHttpStatus(error) === 404) {
       return null
     }
-    return rejectWithValue(getRequestErrorMessage(error, 'Не удалось загрузить черновик'))
+    return rejectWithValue(getMigrationMethodsRequestErrorMessage(error, 'Не удалось загрузить черновик'))
   }
 })
 
@@ -48,7 +48,7 @@ export const createDraft = createAsyncThunk<
     }
     return toMigrationMethod(response.data.draft)
   } catch (error) {
-    return rejectWithValue(getRequestErrorMessage(error, 'Не удалось создать черновик'))
+    return rejectWithValue(getMigrationMethodsRequestErrorMessage(error, 'Не удалось создать черновик'))
   }
 })
 
@@ -64,7 +64,7 @@ export const publishDraft = createAsyncThunk<
     }
     return toMigrationMethod(response.data.method)
   } catch (error) {
-    return rejectWithValue(getRequestErrorMessage(error, 'Не удалось опубликовать метод миграции'))
+    return rejectWithValue(getMigrationMethodsRequestErrorMessage(error, 'Не удалось опубликовать метод миграции'))
   }
 })
 

@@ -14,7 +14,7 @@ export const toMigrationMethod = (method: SerializerMigrationMethod): MigrationM
   reliability: method.reliability ?? null,
 })
 
-export const toFeedMethod = (method: SerializerFeedMethod): FeedMethod => ({
+export const toMigrationMethodFeedEntry = (method: SerializerFeedMethod): FeedMethod => ({
   ...toMigrationMethod(method),
   is_liked: method.is_liked ?? false,
 })
