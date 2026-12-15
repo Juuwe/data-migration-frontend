@@ -7,9 +7,9 @@ import { useAppDispatch, useAppSelector } from '../../modules/hooks'
 import { ROUTES } from '../../Routes'
 import { getFeedMethod, setMethodLike } from '../../slices/methodsSlice'
 import { IS_TAURI } from '../../modules/tauriConfig'
-import './FeedPage.css'
+import './MigrationMethodFeedPage.css'
 
-export const FeedPage: FC = () => {
+export const MigrationMethodFeedPage: FC = () => {
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
@@ -23,7 +23,7 @@ export const FeedPage: FC = () => {
   const isAuthenticated = useAppSelector((state) => state.user.isAuthenticated)
   const requestKey = `${id ?? ''}:${next ? 'next' : 'current'}`
 
-  // Храним id раскрытой услуги, чтобы при переходе к следующей описание снова было свернуто
+  // Храним id раскрытого метода миграции, чтобы при переходе к следующему описание снова было свернуто
   const [expandedId, setExpandedId] = useState<number | null>(null)
 
   useEffect(() => {

@@ -8,7 +8,7 @@ import { GridSkeleton } from '../../components/Skeletons/Skeletons'
 import { ImageSearch } from '../../components/ImageSearch/ImageSearch'
 import { TimeRangeFilter } from '../../components/TimeRangeFilter/TimeRangeFilter'
 import { formatTimeParam, MIN_GAP, SLIDER_MAX, SLIDER_MIN } from '../../modules/filters'
-import { useServiceImageSearch } from '../../hooks/useServiceImageSearch'
+import { useMigrationMethodImageSearch } from '../../hooks/useMigrationMethodImageSearch'
 import { useAppDispatch, useAppSelector } from '../../modules/hooks'
 import { DEFAULT_MAX_TIME, DEFAULT_MIN_TIME } from '../../modules/mock'
 import {
@@ -19,7 +19,7 @@ import {
   setMaxTime,
   setMinTime,
 } from '../../slices/methodsSlice'
-import './GridPage.css'
+import './MigrationMethodsPage.css'
 
 const parseRange = (searchParams: URLSearchParams) => {
   if (!searchParams.has('min_time') && !searchParams.has('max_time')) {
@@ -46,7 +46,7 @@ const parsePage = (searchParams: URLSearchParams) => {
   return Number.isInteger(page) && page > 0 ? page : 1
 }
 
-export const GridPage: FC = () => {
+export const MigrationMethodsPage: FC = () => {
   const dispatch = useAppDispatch()
   const [searchParams, setSearchParams] = useSearchParams()
   const filters = useAppSelector((state) => state.methods.filters)
@@ -55,7 +55,7 @@ export const GridPage: FC = () => {
   )
   const isAuthenticated = useAppSelector((state) => state.user.isAuthenticated)
   const [photoFile, setPhotoFile] = useState<File | null>(null)
-  const imageSearch = useServiceImageSearch(methods)
+  const imageSearch = useMigrationMethodImageSearch(methods)
   const isImageSearchActive = Boolean(imageSearch.imageEmbedding)
   const visibleMethods = isImageSearchActive ? imageSearch.results : methods
 
@@ -104,7 +104,7 @@ export const GridPage: FC = () => {
   }
 
   const handleDelete = async (id: number, title: string) => {
-    if (!window.confirm(`Удалить услугу «${title}»?`)) return
+    if (!window.confirm(`Удалить метод миграции «${title}»?`)) return
 
     try {
       await dispatch(deleteMethod(id)).unwrap()
@@ -142,7 +142,7 @@ export const GridPage: FC = () => {
         <div className="search-panel-footer">
           {isImageSearchActive ? (
             <span className="search-results-note">
-              Похожих услуг по фото: {imageSearch.results.length}
+              Похожих методов миграции по фото: {imageSearch.results.length}
             </span>
           ) : null}
           <Button className="filter-submit" type="button" onClick={handleSubmit} disabled={loading}>
@@ -173,7 +173,7 @@ export const GridPage: FC = () => {
           <p className="no-data">
             {isImageSearchActive
               ? 'По изображению ничего не найдено. Попробуйте другое фото: порог сходства 0.55, TopK 5.'
-              : 'Услуги миграции не найдены'}
+              : 'Методы миграции данных не найдены'}
           </p>
         )}
       </section>

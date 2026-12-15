@@ -22,7 +22,7 @@ export const SIMILARITY_THRESHOLD = 0.55
 // (половину страницы) и не прячет релевантные результаты.
 export const MAX_RESULTS = 5
 
-export const useServiceImageSearch = (methods: MigrationMethod[]) => {
+export const useMigrationMethodImageSearch = (methods: MigrationMethod[]) => {
   const dispatch = useAppDispatch()
   // Текстовые эмбеддинги живут в Redux и не пересчитываются повторно.
   const textEmbeddings = useAppSelector((state) => state.search.textEmbeddings)

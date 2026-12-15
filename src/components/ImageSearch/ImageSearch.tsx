@@ -13,7 +13,7 @@ interface Props {
   onReset: () => void
 }
 
-// Порог и TopK зафиксированы в коде (см. useServiceImageSearch),
+// Порог и TopK зафиксированы в коде (см. useMigrationMethodImageSearch),
 // поэтому в интерфейсе они только отображаются.
 export const ImageSearch: FC<Props> = ({
   ready,
@@ -61,7 +61,7 @@ export const ImageSearch: FC<Props> = ({
   const preview = localUrl ?? imageUrl
 
   return (
-    <section className="search-section image-search" aria-label="Поиск услуг по изображению">
+    <section className="search-section image-search" aria-label="Поиск методов миграции по изображению">
       <div className="search-section-head">
         <span className="search-section-title">
           <i className="bi bi-camera" aria-hidden="true"></i>

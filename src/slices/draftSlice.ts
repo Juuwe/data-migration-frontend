@@ -60,11 +60,11 @@ export const publishDraft = createAsyncThunk<
   try {
     const response = await api.api.methodsPublishUpdate(request)
     if (!response.data.method) {
-      throw new Error('Сервер не вернул услугу')
+      throw new Error('Сервер не вернул метод миграции')
     }
     return toMigrationMethod(response.data.method)
   } catch (error) {
-    return rejectWithValue(getRequestErrorMessage(error, 'Не удалось опубликовать услугу'))
+    return rejectWithValue(getRequestErrorMessage(error, 'Не удалось опубликовать метод миграции'))
   }
 })
 
@@ -122,7 +122,7 @@ const draftSlice = createSlice({
       })
       .addCase(publishDraft.rejected, (state, action) => {
         state.loading = false
-        state.error = action.payload ?? 'Не удалось опубликовать услугу'
+        state.error = action.payload ?? 'Не удалось опубликовать метод миграции'
       })
   },
 })
