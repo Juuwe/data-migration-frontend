@@ -2,9 +2,9 @@ import type { FC } from 'react'
 import { Card } from 'react-bootstrap'
 import { Link } from 'react-router-dom'
 
-import { resolveImageUrl } from '../../modules/media'
+import { resolveImageUrl } from '../../modules/migrationMethodMedia'
 import { ROUTES } from '../../Routes'
-import './MethodCard.css'
+import './MigrationMethodCard.css'
 
 interface Props {
   id: number
@@ -15,7 +15,7 @@ interface Props {
   onDelete?: () => void
 }
 
-export const MethodCard: FC<Props> = ({
+export const MigrationMethodCard: FC<Props> = ({
   id,
   title,
   image_url,

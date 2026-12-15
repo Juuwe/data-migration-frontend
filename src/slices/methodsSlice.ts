@@ -1,11 +1,11 @@
 import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit'
 
 import { api } from '../api'
-import { toFeedMethod, toMigrationMethod } from '../modules/adapters'
-import { getRequestErrorMessage, isBackendUnavailable } from '../modules/apiError'
-import { getMockFeedMethod, getMockMethods } from '../modules/methodsApi'
-import { DEFAULT_MAX_TIME, DEFAULT_MIN_TIME } from '../modules/mock'
-import type { FeedMethod, GridResponse, MigrationMethod } from '../modules/types'
+import { toFeedMethod, toMigrationMethod } from '../modules/migrationMethodAdapters'
+import { getRequestErrorMessage, isBackendUnavailable } from '../modules/migrationMethodApiError'
+import { getMockFeedMethod, getMockMethods } from '../modules/migrationMethodsApi'
+import { DEFAULT_MAX_TIME, DEFAULT_MIN_TIME } from '../modules/migrationMethodsMock'
+import type { FeedMethod, GridResponse, MigrationMethod } from '../modules/migrationMethodTypes'
 import type { RootState } from '../store'
 
 interface MethodsState {

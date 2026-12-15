@@ -1,8 +1,8 @@
 import type { FC } from 'react'
 import { Button } from 'react-bootstrap'
 
-import { MIN_GAP, SLIDER_MAX, SLIDER_MIN } from '../../modules/filters'
-import './TimeRangeFilter.css'
+import { MIN_GAP, SLIDER_MAX, SLIDER_MIN } from '../../modules/migrationMethodFilters'
+import './MigrationMethodTimeFilter.css'
 
 const TRACK_OFFSET = 19
 
@@ -20,7 +20,7 @@ const formatNumber = (value: number) => Number.parseFloat(value.toFixed(2)).toSt
 const trackPosition = (value: number) =>
   `calc(${TRACK_OFFSET}px + (100% - ${TRACK_OFFSET * 2}px) * ${(value - SLIDER_MIN) / (SLIDER_MAX - SLIDER_MIN)})`
 
-export const TimeRangeFilter: FC<Props> = ({
+export const MigrationMethodTimeFilter: FC<Props> = ({
   minTime,
   maxTime,
   setMinTime,

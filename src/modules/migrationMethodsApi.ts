@@ -1,5 +1,5 @@
-import { DEFAULT_MAX_TIME, DEFAULT_MIN_TIME, METHODS_MOCK } from './mock'
-import type { FeedResponse, GridResponse } from './types'
+import { DEFAULT_MAX_TIME, DEFAULT_MIN_TIME, METHODS_MOCK } from './migrationMethodsMock'
+import type { FeedResponse, GridResponse } from './migrationMethodTypes'
 
 // Mock-коллекция используется только гостем и только при недоступном бэкенде.
 
