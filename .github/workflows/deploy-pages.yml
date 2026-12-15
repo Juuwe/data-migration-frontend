@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - react-spa-pwa-deploy
+      - migration-methods-react-spa-pwa-deploy
   workflow_dispatch:
 
 permissions:
