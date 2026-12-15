@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { getFeedMethod } from '../../modules/migrationMethodsApi'
 import { DEFAULT_VIDEO } from '../../modules/migrationMethodMedia'
 import type { FeedMethod } from '../../modules/migrationMethodTypes'
-import { ROUTES } from '../../Routes'
+import { ROUTES } from '../../MigrationMethodsRoutes'
 import './MigrationMethodFeedPage.css'
 
 export const MigrationMethodFeedPage: FC = () => {

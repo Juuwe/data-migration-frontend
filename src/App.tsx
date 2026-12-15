@@ -2,7 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { MigrationMethodsLayout } from './MigrationMethodsLayout'
 import { MigrationMethodFeedPage } from './pages/MigrationMethodFeedPage/MigrationMethodFeedPage'
 import { MigrationMethodsPage } from './pages/MigrationMethodsPage/MigrationMethodsPage'
-import { ROUTES } from './Routes'
+import { ROUTES } from './MigrationMethodsRoutes'
 
 function App() {
   return (

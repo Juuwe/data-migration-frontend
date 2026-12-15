@@ -1,6 +1,6 @@
 import type { FC } from 'react'
 import { NavLink } from 'react-router-dom'
-import { ROUTES, ROUTE_LABELS, type RouteKeyType } from '../../Routes'
+import { ROUTES, ROUTE_LABELS, type RouteKeyType } from '../../MigrationMethodsRoutes'
 import './MigrationMethodsNavigation.css'
 
 interface NavItem {
