@@ -11,7 +11,7 @@ export default defineConfig({
   server: {
     port: 3000,
     proxy: {
-      // Бэкенд домена услуг: снимает ограничение CORS.
+      // Бэкенд домена методов миграции: снимает ограничение CORS.
       '/api': {
         target: 'http://localhost:8081',
         changeOrigin: true,
