@@ -5,7 +5,7 @@ import 'bootstrap/dist/css/bootstrap.min.css'
 import 'bootstrap-icons/font/bootstrap-icons.min.css'
 import './index.css'
 import App from './App.tsx'
-import { IS_TAURI } from './modules/tauriConfig'
+import { IS_TAURI } from './modules/migrationMethodsTauriConfig'
 import { store } from './store'
 
 if (IS_TAURI && typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {

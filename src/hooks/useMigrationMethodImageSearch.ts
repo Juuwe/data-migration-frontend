@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react'
 
-import { cosineSimilarity } from '../modules/math'
-import { getEnglishDescription } from '../modules/searchDescriptions'
-import { requestImageEmbedding } from '../modules/searchWorker'
-import { useAppDispatch, useAppSelector } from '../modules/hooks'
+import { cosineSimilarity } from '../modules/migrationMethodMath'
+import { getEnglishDescription } from '../modules/migrationMethodSearchDescriptions'
+import { requestImageEmbedding } from '../modules/migrationMethodSearchWorker'
+import { useAppDispatch, useAppSelector } from '../modules/migrationMethodsHooks'
 import { loadTextEmbeddings } from '../slices/searchSlice'
-import type { MigrationMethod } from '../modules/types'
+import type { MigrationMethod } from '../modules/migrationMethodTypes'
 
 export interface SearchableMethod extends MigrationMethod {
   score: number

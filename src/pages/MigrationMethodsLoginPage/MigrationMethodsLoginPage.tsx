@@ -3,15 +3,15 @@ import { Alert, Button, Form } from 'react-bootstrap'
 import { Navigate, useNavigate } from 'react-router-dom'
 
 import { LoginSkeleton } from '../../components/Skeletons/Skeletons'
-import { getHttpStatus } from '../../modules/apiError'
-import { loginRequest } from '../../modules/authApi'
-import { saveSession } from '../../modules/authStorage'
-import { useAppDispatch, useAppSelector } from '../../modules/hooks'
+import { getHttpStatus } from '../../modules/migrationMethodApiError'
+import { loginRequest } from '../../modules/migrationMethodAuthApi'
+import { saveSession } from '../../modules/migrationMethodAuthStorage'
+import { useAppDispatch, useAppSelector } from '../../modules/migrationMethodsHooks'
 import { ROUTES } from '../../Routes'
 import { clearDraft } from '../../slices/draftSlice'
 import { invalidateGrid, resetFeed } from '../../slices/methodsSlice'
 import { setAuthError, setAuthLoading, setUser } from '../../slices/userSlice'
-import './LoginPage.css'
+import './MigrationMethodsLoginPage.css'
 
 const getLoginErrorMessage = (error: unknown): string => {
   const status = getHttpStatus(error)
@@ -21,7 +21,7 @@ const getLoginErrorMessage = (error: unknown): string => {
   return 'Сервис авторизации недоступен, попробуйте позже'
 }
 
-export const LoginPage: FC = () => {
+export const MigrationMethodsLoginPage: FC = () => {
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
   const { isAuthenticated, loading, error } = useAppSelector((state) => state.user)

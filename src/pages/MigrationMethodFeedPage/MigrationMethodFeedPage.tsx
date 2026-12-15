@@ -2,11 +2,11 @@ import { useEffect, useState, type FC } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 
 import { FeedSkeleton } from '../../components/Skeletons/Skeletons'
-import { DEFAULT_VIDEO, resolveVideoUrl } from '../../modules/media'
-import { useAppDispatch, useAppSelector } from '../../modules/hooks'
+import { DEFAULT_VIDEO, resolveVideoUrl } from '../../modules/migrationMethodMedia'
+import { useAppDispatch, useAppSelector } from '../../modules/migrationMethodsHooks'
 import { ROUTES } from '../../Routes'
 import { getFeedMethod, setMethodLike } from '../../slices/methodsSlice'
-import { IS_TAURI } from '../../modules/tauriConfig'
+import { IS_TAURI } from '../../modules/migrationMethodsTauriConfig'
 import './MigrationMethodFeedPage.css'
 
 export const MigrationMethodFeedPage: FC = () => {

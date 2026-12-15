@@ -1,6 +1,6 @@
 import { Api } from './Api'
-import { getAccessToken } from '../modules/authStorage'
-import { API_BASE } from '../modules/tauriConfig'
+import { getAccessToken } from '../modules/migrationMethodAuthStorage'
+import { API_BASE } from '../modules/migrationMethodsTauriConfig'
 
 export const api = new Api({
   baseURL: API_BASE || '/',

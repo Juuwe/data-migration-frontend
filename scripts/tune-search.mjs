@@ -10,7 +10,7 @@ import {
   SiglipVisionModel,
   env,
 } from '@huggingface/transformers'
-import { cosineSimilarity } from '../src/modules/math.ts'
+import { cosineSimilarity } from '../src/modules/migrationMethodMath.ts'
 
 const inputPath = process.env.CALIBRATION_INPUT ?? 'docs/image-search-calibration-input.json'
 const imageDirectory = process.env.CALIBRATION_IMAGES

@@ -1,5 +1,5 @@
 import type { SerializerFeedMethod, SerializerMigrationMethod } from '../api/Api'
-import type { FeedMethod, MigrationMethod } from './types'
+import type { FeedMethod, MigrationMethod } from './migrationMethodTypes'
 
 // Приводим необязательные поля ответа Swagger к обязательной модели интерфейса.
 export const toMigrationMethod = (method: SerializerMigrationMethod): MigrationMethod => ({

@@ -1,13 +1,13 @@
 import { useEffect, useRef, type FC } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 
-import { BottomNav } from './components/BottomNav/BottomNav'
-import { useAppDispatch, useAppSelector } from './modules/hooks'
+import { MigrationMethodsNavigation } from './components/MigrationMethodsNavigation/MigrationMethodsNavigation'
+import { useAppDispatch, useAppSelector } from './modules/migrationMethodsHooks'
 import { ROUTES } from './Routes'
 import { getFeedMethod } from './slices/methodsSlice'
-import './AppLayout.css'
+import './MigrationMethodsLayout.css'
 
-export const AppLayout: FC = () => {
+export const MigrationMethodsLayout: FC = () => {
   const location = useLocation()
   const isLightTheme = !location.pathname.startsWith(ROUTES.FEED)
   const dispatch = useAppDispatch()
@@ -28,7 +28,7 @@ export const AppLayout: FC = () => {
   return (
     <main className={`app-viewport ${isLightTheme ? 'theme-light' : ''}`}>
       <Outlet />
-      <BottomNav />
+      <MigrationMethodsNavigation />
     </main>
   )
 }
