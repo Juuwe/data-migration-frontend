@@ -37,7 +37,7 @@ docker compose up -d
 - `/api` → `http://localhost:8081` — запросы к веб-сервису;
 - `/s3` → `http://localhost:9010` — объекты MinIO, префикс `/s3` отбрасывается.
 
-Ссылки на MinIO, которые возвращает API, приводятся к виду `/s3/{bucket}/{key}` в `src/modules/media.ts`.
+Ссылки на MinIO, которые возвращает API, приводятся к виду `/s3/{bucket}/{key}` в `src/modules/migrationMethodMedia.ts`.
 
 ## Адаптивность
 
@@ -50,7 +50,7 @@ docker compose up -d
 - фильтр и нижнее меню растягиваются по ширине, но меню не шире `398px`;
 - формы добавления и входа ограничены по ширине и центрируются.
 
-Значения breakpoint'ов и колонок заданы в `src/pages/MigrationMethodsPage/MigrationMethodsPage.css`, размеры карточек — в `src/components/MethodCard/MethodCard.css`.
+Значения breakpoint'ов и колонок заданы в `src/pages/MigrationMethodsPage/MigrationMethodsPage.css`, размеры карточек — в `src/components/MigrationMethodCard/MigrationMethodCard.css`.
 
 ## PWA
 
@@ -116,7 +116,7 @@ API_SWAGGER_URL=http://localhost:8081/docs/swagger.yaml npm run generate-api
 
 Redux DevTools подключается автоматически в режиме разработки. При выходе из аккаунта фильтр методов миграции сбрасывается к значениям по умолчанию.
 
-Запросы авторизации и деавторизации выполняются напрямую через axios (`src/modules/authApi.ts`), без кодогенерации и thunk. JWT сохраняется в `localStorage` и cookie, поэтому после перезагрузки страницы Redux снова находится в состоянии гостя, а токен остаётся в браузере.
+Запросы авторизации и деавторизации выполняются напрямую через axios (`src/modules/migrationMethodAuthApi.ts`), без кодогенерации и thunk. JWT сохраняется в `localStorage` и cookie, поэтому после перезагрузки страницы Redux снова находится в состоянии гостя, а токен остаётся в браузере.
 
 Во время первой загрузки страницы показываются skeleton-заглушки, а кнопки и поля блокируются до завершения запроса. Полученные списки и лента кэшируются в Redux и не перезапрашиваются при переключении вкладок.
 
@@ -144,6 +144,6 @@ Redux DevTools подключается автоматически в режим
 
 ## Mock-данные
 
-Если бэкенд недоступен и пользователь находится в состоянии гостя, список методов миграции и лента берутся из mock-коллекции `src/modules/mock.ts`. В статической сборке GitHub Pages (`VITE_STATIC_MODE=true`) mock используется сразу, без запроса к API. Авторизация и изменяющие запросы без бэкенда не работают.
+Если бэкенд недоступен и пользователь находится в состоянии гостя, список методов миграции и лента берутся из mock-коллекции `src/modules/migrationMethodsMock.ts`. В статической сборке GitHub Pages (`VITE_STATIC_MODE=true`) mock используется сразу, без запроса к API. Авторизация и изменяющие запросы без бэкенда не работают.
 
 Если у метода миграции пустое поле изображения или видео, показываются `public/images/default.svg` и `public/videos/default.mp4`. Медиафайлы MinIO загружаются через прокси `/s3`.

@@ -2,12 +2,12 @@ import { useEffect, type FC } from 'react'
 import { Alert } from 'react-bootstrap'
 import { useSearchParams } from 'react-router-dom'
 
-import { MethodCard } from '../../components/MethodCard/MethodCard'
+import { MigrationMethodCard } from '../../components/MigrationMethodCard/MigrationMethodCard'
 import { GridSkeleton } from '../../components/Skeletons/Skeletons'
-import { TimeRangeFilter } from '../../components/TimeRangeFilter/TimeRangeFilter'
-import { MIN_GAP, SLIDER_MAX, SLIDER_MIN } from '../../modules/filters'
-import { useAppDispatch, useAppSelector } from '../../modules/hooks'
-import { DEFAULT_MAX_TIME, DEFAULT_MIN_TIME } from '../../modules/mock'
+import { MigrationMethodTimeFilter } from '../../components/MigrationMethodTimeFilter/MigrationMethodTimeFilter'
+import { MIN_GAP, SLIDER_MAX, SLIDER_MIN } from '../../modules/migrationMethodFilters'
+import { useAppDispatch, useAppSelector } from '../../modules/migrationMethodsHooks'
+import { DEFAULT_MAX_TIME, DEFAULT_MIN_TIME } from '../../modules/migrationMethodsMock'
 import {
   deleteMethod,
   getMethods,
@@ -83,7 +83,7 @@ export const MigrationMethodsPage: FC = () => {
 
   return (
     <>
-      <TimeRangeFilter
+      <MigrationMethodTimeFilter
         minTime={filters.minTime}
         maxTime={filters.maxTime}
         setMinTime={(value) => dispatch(setMinTime(value))}
@@ -99,7 +99,7 @@ export const MigrationMethodsPage: FC = () => {
           <GridSkeleton />
         ) : methods.length ? (
           methods.map((method) => (
-            <MethodCard
+            <MigrationMethodCard
               key={method.id}
               {...method}
               onDelete={

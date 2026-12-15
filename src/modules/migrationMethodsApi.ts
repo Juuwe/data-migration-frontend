@@ -1,6 +1,6 @@
-import { DEFAULT_IMAGE, DEFAULT_VIDEO } from './media'
-import { DEFAULT_MAX_TIME, DEFAULT_MIN_TIME, METHODS_MOCK } from './mock'
-import type { FeedResponse, GridResponse, MigrationMethod } from './types'
+import { DEFAULT_IMAGE, DEFAULT_VIDEO } from './migrationMethodMedia'
+import { DEFAULT_MAX_TIME, DEFAULT_MIN_TIME, METHODS_MOCK } from './migrationMethodsMock'
+import type { FeedResponse, GridResponse, MigrationMethod } from './migrationMethodTypes'
 
 // Mock-коллекция используется только гостем и только при недоступном бэкенде.
 // Медиа берём из public, чтобы mock работал без MinIO.

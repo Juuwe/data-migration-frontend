@@ -1,5 +1,5 @@
 import { Api } from './Api'
-import { getAccessToken } from '../modules/authStorage'
+import { getAccessToken } from '../modules/migrationMethodAuthStorage'
 
 export const api = new Api({
   baseURL: '/',

@@ -1,4 +1,4 @@
-import { IS_STATIC_MODE } from './env'
+import { IS_STATIC_MODE } from './migrationMethodsEnv'
 
 const BASE_URL = import.meta.env.BASE_URL
 
