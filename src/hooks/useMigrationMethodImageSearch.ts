@@ -30,7 +30,7 @@ export const useMigrationMethodImageSearch = (methods: MigrationMethod[]) => {
 
   const ready = !loading && !imageStatus
 
-  const results = useMemo(() => {
+  const migrationMethodResults = useMemo(() => {
     if (!imageEmbedding) {
       return methods.map((method) => ({ ...method, score: 0, isVisible: true }))
     }
@@ -80,7 +80,7 @@ export const useMigrationMethodImageSearch = (methods: MigrationMethod[]) => {
   }
 
   return {
-    results,
+    results: migrationMethodResults,
     ready,
     progress,
     error: searchError ?? imageError,

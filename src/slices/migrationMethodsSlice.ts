@@ -81,15 +81,15 @@ export const getMethods = createAsyncThunk<
       page,
       limit,
     })
-    const data = response.data
+    const migrationMethodsResponse = response.data
 
     return {
-      methods: (data.methods ?? []).map(toMigrationMethod),
-      min_time: data.min_time ?? filters.minTime,
-      max_time: data.max_time ?? filters.maxTime,
-      total: data.total ?? 0,
-      page: data.page ?? page,
-      limit: data.limit ?? limit,
+      methods: (migrationMethodsResponse.methods ?? []).map(toMigrationMethod),
+      min_time: migrationMethodsResponse.min_time ?? filters.minTime,
+      max_time: migrationMethodsResponse.max_time ?? filters.maxTime,
+      total: migrationMethodsResponse.total ?? 0,
+      page: migrationMethodsResponse.page ?? page,
+      limit: migrationMethodsResponse.limit ?? limit,
     }
   } catch (error) {
     // Mock-коллекция доступна только гостю и только при недоступном бэкенде.
@@ -121,14 +121,14 @@ export const getFeedMethod = createAsyncThunk<
 
   try {
     // Нативный клиент сохраняет cookie ленты между запросами WebView.
-    const data = IS_TAURI
+    const migrationMethodFeedResponse = IS_TAURI
       ? await invoke<SerializerFeedResponse>('load_feed', {
           apiBase: TAURI_API_BASE,
           id: methodId,
           next,
         })
       : (await api.api.methodsFeedList({ id: methodId, next: next ? true : undefined })).data
-    return data.method ? toMigrationMethodFeedEntry(data.method) : null
+    return migrationMethodFeedResponse.method ? toMigrationMethodFeedEntry(migrationMethodFeedResponse.method) : null
   } catch (error) {
     if (!IS_TAURI && !user.isAuthenticated && isMigrationMethodsBackendUnavailable(error)) {
       return getMockMigrationMethodFeedEntry(id, next)?.method ?? null
