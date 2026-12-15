@@ -20,7 +20,7 @@ export const getRequestErrorMessage = (error: unknown, fallback: string): string
     case 403:
       return 'Недостаточно прав'
     case 404:
-      return 'Услуга не найдена'
+      return 'Метод миграции не найден'
     case 409:
       return 'Такая запись уже существует'
     case 413:
