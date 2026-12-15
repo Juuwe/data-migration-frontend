@@ -29,7 +29,7 @@ export const BottomNav: FC = () => {
   const gridPage = useAppSelector((state) => state.methods.grid.page)
   const gridTo = `${ROUTES.GRID}?min_time=${formatTimeParam(filters.minTime)}&max_time=${formatTimeParam(filters.maxTime)}&page=${gridPage}`
 
-  const items: NavItem[] = [
+  const navigationItems: NavItem[] = [
     {
       key: 'FEED',
       icon: 'bi-play-btn',
@@ -55,7 +55,7 @@ export const BottomNav: FC = () => {
   ]
 
   if (!IS_TAURI && !isAuthenticated) {
-    items.push({
+    navigationItems.push({
       key: 'LOGIN',
       icon: 'bi-box-arrow-in-right',
       to: ROUTES.LOGIN,
@@ -85,7 +85,7 @@ export const BottomNav: FC = () => {
 
   return (
     <nav className="bottom-nav">
-      {items.map(({ key, icon, to, active }) => (
+      {navigationItems.map(({ key, icon, to, active }) => (
         <Link
           key={key}
           to={to}

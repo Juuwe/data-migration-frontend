@@ -24,17 +24,17 @@ const initialState: SearchState = {
 }
 
 export const loadTextEmbeddings = createAsyncThunk<
-  { items: Array<{ id: number; description: string }>; embeddings: Record<number, number[]> },
+  { methodDescriptions: Array<{ id: number; description: string }>; embeddings: Record<number, number[]> },
   Array<{ id: number; description: string }>,
   { state: RootState; rejectValue: string }
 >(
   'search/loadTextEmbeddings',
-  async (items, { dispatch, rejectWithValue }) => {
+  async (methodDescriptions, { dispatch, rejectWithValue }) => {
     try {
-      const embeddings = await requestTextEmbeddings(items, (progress) => {
+      const embeddings = await requestTextEmbeddings(methodDescriptions, (progress) => {
         dispatch(setSearchProgress(progress))
       })
-      return { items, embeddings }
+      return { methodDescriptions, embeddings }
     } catch (error) {
       return rejectWithValue(
         error instanceof Error ? error.message : 'Не удалось загрузить модель поиска',
@@ -43,9 +43,9 @@ export const loadTextEmbeddings = createAsyncThunk<
   },
   {
     // Если тексты уже в Redux, повторно их не эмбеддим.
-    condition: (items, { getState }) => {
+    condition: (methodDescriptions, { getState }) => {
       const cached = getState().search.textEmbeddings
-      return items.some((item) => cached[item.id]?.description !== item.description)
+      return methodDescriptions.some((methodDescription) => cached[methodDescription.id]?.description !== methodDescription.description)
     },
   },
 )
@@ -69,11 +69,11 @@ const searchSlice = createSlice({
         state.loading = false
         state.progress = 100
 
-        action.payload.items.forEach((item) => {
-          const embedding = action.payload.embeddings[item.id]
+        action.payload.methodDescriptions.forEach((methodDescription) => {
+          const embedding = action.payload.embeddings[methodDescription.id]
           if (!embedding) return
-          state.textEmbeddings[item.id] = {
-            description: item.description,
+          state.textEmbeddings[methodDescription.id] = {
+            description: methodDescription.description,
             embedding,
           }
         })
