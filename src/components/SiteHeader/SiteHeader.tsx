@@ -18,7 +18,7 @@ export const SiteHeader: FC = () => (
 
       <nav className="site-nav" aria-label="Основная навигация">
         <Link to={ROUTES.GRID} className="site-nav-link">
-          Список услуг
+          Список методов миграции
         </Link>
       </nav>
 
