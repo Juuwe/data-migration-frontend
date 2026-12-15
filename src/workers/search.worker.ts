@@ -99,21 +99,21 @@ workerScope.addEventListener('message', async (event: MessageEvent) => {
         workerScope.postMessage({ type: 'progress', data: message })
       })
 
-      const items = data as Array<{ id: number; description: string }>
-      const descriptions = items.map((item) => item.description)
+      const methodDescriptions = data as Array<{ id: number; description: string }>
+      const descriptions = methodDescriptions.map((methodDescription) => methodDescription.description)
       const textInputs = await ClipService.tokenizer(descriptions, {
         padding: 'max_length',
         truncation: true,
       })
       const output = await ClipService.textModel(textInputs)
       const textOutput = IS_SIGLIP ? output.pooler_output : output.text_embeds
-      const embeddingSize = textOutput.data.length / Math.max(items.length, 1)
+      const embeddingSize = textOutput.data.length / Math.max(methodDescriptions.length, 1)
 
       const embeddings: Record<number, number[]> = {}
-      for (let i = 0; i < items.length; i += 1) {
+      for (let i = 0; i < methodDescriptions.length; i += 1) {
         const start = i * embeddingSize
         const end = start + embeddingSize
-        embeddings[items[i].id] = Array.from(textOutput.data.slice(start, end) as Float32Array)
+        embeddings[methodDescriptions[i].id] = Array.from(textOutput.data.slice(start, end) as Float32Array)
       }
 
       workerScope.postMessage({ type: 'text_embeddings_ready', data: embeddings })

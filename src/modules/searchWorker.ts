@@ -79,14 +79,14 @@ const getWorker = (): Worker => {
 }
 
 export const requestTextEmbeddings = (
-  items: SearchItem[],
+  methodDescriptions: SearchItem[],
   onProgress: (progress: number) => void,
 ): Promise<Record<number, number[]>> => {
   const request = textQueue.then(
     () =>
       new Promise<Record<number, number[]>>((resolve, reject) => {
         textRequest = { resolve, reject, onProgress }
-        getWorker().postMessage({ type: 'init', data: items })
+        getWorker().postMessage({ type: 'init', data: methodDescriptions })
       }),
   )
   textQueue = request.then(() => undefined, () => undefined)

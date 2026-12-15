@@ -27,21 +27,21 @@ const initialState: SearchState = {
 let textQueue = Promise.resolve()
 
 export const loadTextEmbeddings = createAsyncThunk<
-  { items: Array<{ id: number; description: string }>; embeddings: Record<number, number[]> },
+  { methodDescriptions: Array<{ id: number; description: string }>; embeddings: Record<number, number[]> },
   Array<{ id: number; description: string }>,
   { state: RootState; rejectValue: string }
 >(
   'search/loadTextEmbeddings',
-  async (items, { dispatch, getState, rejectWithValue }) => {
+  async (methodDescriptions, { dispatch, getState, rejectWithValue }) => {
     const request = textQueue.then(async () => {
       const cached = getState().search.textEmbeddings
-      const missing = items.filter((item) => cached[item.id]?.description !== item.description)
-      if (!missing.length) return { items: missing, embeddings: {} }
+      const missing = methodDescriptions.filter((methodDescription) => cached[methodDescription.id]?.description !== methodDescription.description)
+      if (!missing.length) return { methodDescriptions: missing, embeddings: {} }
 
       const embeddings = await requestTextEmbeddings(missing, (progress) => {
         dispatch(setSearchProgress(progress))
       })
-      return { items: missing, embeddings }
+      return { methodDescriptions: missing, embeddings }
     })
     // Ожидаем запись результата в Redux перед следующим чтением кэша.
     let releaseQueue!: () => void
@@ -80,11 +80,11 @@ const searchSlice = createSlice({
         state.loading = state.pendingRequests > 0
         state.progress = 100
 
-        action.payload.items.forEach((item) => {
-          const embedding = action.payload.embeddings[item.id]
+        action.payload.methodDescriptions.forEach((methodDescription) => {
+          const embedding = action.payload.embeddings[methodDescription.id]
           if (!embedding) return
-          state.textEmbeddings[item.id] = {
-            description: item.description,
+          state.textEmbeddings[methodDescription.id] = {
+            description: methodDescription.description,
             embedding,
           }
         })
