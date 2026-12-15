@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react'
 
 import { cosineSimilarity } from '../modules/migrationMethodMath'
-import { getEnglishDescription } from '../modules/migrationMethodSearchDescriptions'
-import { requestImageEmbedding } from '../modules/migrationMethodSearchWorker'
+import { getMigrationMethodEnglishDescription } from '../modules/migrationMethodSearchDescriptions'
+import { requestMigrationMethodImageEmbedding } from '../modules/migrationMethodSearchWorker'
 import { useAppDispatch, useAppSelector } from '../modules/migrationMethodsHooks'
 import { loadTextEmbeddings } from '../slices/migrationMethodSearchSlice'
 import type { MigrationMethod } from '../modules/migrationMethodTypes'
@@ -36,7 +36,7 @@ export const useMigrationMethodImageSearch = (methods: MigrationMethod[]) => {
     }
 
     return methods
-      .filter((method) => textEmbeddings[method.id]?.description === getEnglishDescription(method.description_en))
+      .filter((method) => textEmbeddings[method.id]?.description === getMigrationMethodEnglishDescription(method.description_en))
       .map((method) => {
         const score = cosineSimilarity(imageEmbedding, textEmbeddings[method.id].embedding)
         return { ...method, score, isVisible: score >= SIMILARITY_THRESHOLD }
@@ -59,10 +59,10 @@ export const useMigrationMethodImageSearch = (methods: MigrationMethod[]) => {
     try {
       await dispatch(loadTextEmbeddings(candidates.map((method) => ({
         id: method.id,
-        description: getEnglishDescription(method.description_en),
+        description: getMigrationMethodEnglishDescription(method.description_en),
       })))).unwrap()
       setImageStatus('Загружаю модель для фото…')
-      setImageEmbedding(await requestImageEmbedding(file, setImageStatus))
+      setImageEmbedding(await requestMigrationMethodImageEmbedding(file, setImageStatus))
     } catch (error) {
       setImageError(error instanceof Error ? error.message : 'Не удалось обработать изображение')
     } finally {

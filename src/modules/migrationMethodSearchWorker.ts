@@ -78,7 +78,7 @@ const getWorker = (): Worker => {
   return worker
 }
 
-export const requestTextEmbeddings = (
+export const requestMigrationMethodTextEmbeddings = (
   methodDescriptions: SearchItem[],
   onProgress: (progress: number) => void,
 ): Promise<Record<number, number[]>> => {
@@ -93,7 +93,7 @@ export const requestTextEmbeddings = (
   return request
 }
 
-export const requestImageEmbedding = (
+export const requestMigrationMethodImageEmbedding = (
   file: File,
   onProgress: (status: string) => void,
 ): Promise<number[]> =>

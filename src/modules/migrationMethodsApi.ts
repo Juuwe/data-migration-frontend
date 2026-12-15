@@ -11,7 +11,7 @@ const withLocalMedia = (method: MigrationMethod): MigrationMethod => ({
   video_url: DEFAULT_VIDEO,
 })
 
-export const getMockMethods = (
+export const getMockMigrationMethods = (
   minTime: number,
   maxTime: number,
   page: number,
@@ -36,7 +36,7 @@ export const getMockMethods = (
 }
 
 // null вместо ответов 400 и 404
-export const getMockFeedMethod = (id: string | null, next: boolean): FeedResponse | null => {
+export const getMockMigrationMethodFeedEntry = (id: string | null, next: boolean): FeedResponse | null => {
   let method = METHODS_MOCK[0]
 
   if (id === null) {
