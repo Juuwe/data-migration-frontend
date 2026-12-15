@@ -15,7 +15,7 @@ import {
   setMaxTime,
   setMinTime,
 } from '../../slices/methodsSlice'
-import './GridPage.css'
+import './MigrationMethodsPage.css'
 
 const parseRange = (searchParams: URLSearchParams) => {
   if (!searchParams.has('min_time') && !searchParams.has('max_time')) {
@@ -37,7 +37,7 @@ const parseRange = (searchParams: URLSearchParams) => {
     : { minTime: DEFAULT_MIN_TIME, maxTime: DEFAULT_MAX_TIME }
 }
 
-export const GridPage: FC = () => {
+export const MigrationMethodsPage: FC = () => {
   const dispatch = useAppDispatch()
   const [searchParams, setSearchParams] = useSearchParams()
   const filters = useAppSelector((state) => state.methods.filters)
@@ -71,7 +71,7 @@ export const GridPage: FC = () => {
   }
 
   const handleDelete = async (id: number, title: string) => {
-    if (!window.confirm(`Удалить услугу «${title}»?`)) return
+    if (!window.confirm(`Удалить метод миграции «${title}»?`)) return
 
     try {
       await dispatch(deleteMethod(id)).unwrap()
@@ -110,7 +110,7 @@ export const GridPage: FC = () => {
             />
           ))
         ) : (
-          <p className="no-data">Услуги миграции не найдены</p>
+          <p className="no-data">Методы миграции данных не найдены</p>
         )}
       </section>
     </>

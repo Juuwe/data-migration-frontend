@@ -79,7 +79,7 @@ export const getMethods = createAsyncThunk<
     if (!user.isAuthenticated && isBackendUnavailable(error)) {
       return getMockMethods(filters.minTime, filters.maxTime)
     }
-    return rejectWithValue(getRequestErrorMessage(error, 'Не удалось загрузить услуги'))
+    return rejectWithValue(getRequestErrorMessage(error, 'Не удалось загрузить методы миграции'))
   }
 })
 
@@ -95,7 +95,7 @@ export const getFeedMethod = createAsyncThunk<
     id !== null &&
     (methodId === undefined || !Number.isInteger(methodId) || methodId <= 0)
   ) {
-    return rejectWithValue('Некорректный id услуги')
+    return rejectWithValue('Некорректный id метода миграции')
   }
 
   if (IS_STATIC_MODE && !user.isAuthenticated) {
@@ -112,7 +112,7 @@ export const getFeedMethod = createAsyncThunk<
     if (!user.isAuthenticated && isBackendUnavailable(error)) {
       return getMockFeedMethod(id, next)?.method ?? null
     }
-    return rejectWithValue(getRequestErrorMessage(error, 'Не удалось загрузить услугу'))
+    return rejectWithValue(getRequestErrorMessage(error, 'Не удалось загрузить метод миграции'))
   }
 })
 
@@ -146,7 +146,7 @@ export const deleteMethod = createAsyncThunk<number, number, { rejectValue: stri
       await api.api.methodsDelete(id)
       return id
     } catch (error) {
-      return rejectWithValue(getRequestErrorMessage(error, 'Не удалось удалить услугу'))
+      return rejectWithValue(getRequestErrorMessage(error, 'Не удалось удалить метод миграции'))
     }
   },
 )
@@ -210,7 +210,7 @@ const methodsSlice = createSlice({
       .addCase(getMethods.rejected, (state, action) => {
         state.grid.loading = false
         state.grid.loaded = true
-        state.grid.error = action.payload ?? 'Не удалось загрузить услуги'
+        state.grid.error = action.payload ?? 'Не удалось загрузить методы миграции'
       })
 
       .addCase(getFeedMethod.pending, (state) => {
@@ -223,12 +223,12 @@ const methodsSlice = createSlice({
         if (action.payload) {
           state.feed.key = `${action.meta.arg.id ?? ''}:${action.meta.arg.next ? 'next' : 'current'}`
         } else {
-          state.feed.error = 'Услуга не найдена'
+          state.feed.error = 'Метод миграции не найден'
         }
       })
       .addCase(getFeedMethod.rejected, (state, action) => {
         state.feed.loading = false
-        state.feed.error = action.payload ?? 'Не удалось загрузить услугу'
+        state.feed.error = action.payload ?? 'Не удалось загрузить метод миграции'
       })
 
       .addCase(setMethodLike.pending, (state) => {
@@ -264,7 +264,7 @@ const methodsSlice = createSlice({
       })
       .addCase(deleteMethod.rejected, (state, action) => {
         state.grid.loading = false
-        state.grid.error = action.payload ?? 'Не удалось удалить услугу'
+        state.grid.error = action.payload ?? 'Не удалось удалить метод миграции'
       })
   },
 })

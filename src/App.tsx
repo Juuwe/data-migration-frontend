@@ -1,9 +1,9 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 
 import { AppLayout } from './AppLayout'
-import { AddPage } from './pages/AddPage/AddPage'
-import { FeedPage } from './pages/FeedPage/FeedPage'
-import { GridPage } from './pages/GridPage/GridPage'
+import { AddMigrationMethodPage } from './pages/AddMigrationMethodPage/AddMigrationMethodPage'
+import { MigrationMethodFeedPage } from './pages/MigrationMethodFeedPage/MigrationMethodFeedPage'
+import { MigrationMethodsPage } from './pages/MigrationMethodsPage/MigrationMethodsPage'
 import { LoginPage } from './pages/LoginPage/LoginPage'
 import { ROUTES } from './Routes'
 
@@ -15,9 +15,9 @@ function App() {
       <Routes>
         <Route element={<AppLayout />}>
           <Route index element={<Navigate to={ROUTES.FEED} replace />} />
-          <Route path={ROUTES.FEED} element={<FeedPage />} />
-          <Route path={ROUTES.ADD} element={<AddPage />} />
-          <Route path={ROUTES.GRID} element={<GridPage />} />
+          <Route path={ROUTES.FEED} element={<MigrationMethodFeedPage />} />
+          <Route path={ROUTES.ADD} element={<AddMigrationMethodPage />} />
+          <Route path={ROUTES.GRID} element={<MigrationMethodsPage />} />
           <Route path={ROUTES.LOGIN} element={<LoginPage />} />
         </Route>
       </Routes>

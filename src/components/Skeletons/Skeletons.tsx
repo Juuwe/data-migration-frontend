@@ -15,7 +15,7 @@ export const GridSkeleton: FC = () => (
 )
 
 export const FeedSkeleton: FC = () => (
-  <div className="feed-skeleton" aria-label="Загрузка услуги">
+  <div className="feed-skeleton" aria-label="Загрузка метода миграции">
     <div className="skeleton-block feed-skeleton-video" />
 
     <div className="feed-skeleton-bottom" aria-hidden="true">

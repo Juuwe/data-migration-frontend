@@ -15,7 +15,7 @@
   white-space: nowrap;
 }
 
-.service-card {
+.migration-method-card {
   min-width: 0;
   padding: 5px;
   background: #ffffff;
@@ -27,12 +27,12 @@
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.service-card:hover {
+.migration-method-card:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(24, 39, 58, 0.12);
 }
 
-.service-card-link {
+.migration-method-card-link {
   display: block;
   min-width: 0;
   color: inherit;
