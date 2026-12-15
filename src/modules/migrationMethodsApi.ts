@@ -3,7 +3,7 @@ import type { FeedResponse, GridResponse } from './migrationMethodTypes'
 
 // Mock-коллекция используется только гостем и только при недоступном бэкенде.
 
-export const getMockMethods = (minTime: number, maxTime: number): GridResponse => {
+export const getMockMigrationMethods = (minTime: number, maxTime: number): GridResponse => {
   if (Number.isNaN(minTime) || Number.isNaN(maxTime) || minTime < 0 || maxTime < minTime) {
     return { methods: METHODS_MOCK, min_time: DEFAULT_MIN_TIME, max_time: DEFAULT_MAX_TIME }
   }
@@ -16,7 +16,7 @@ export const getMockMethods = (minTime: number, maxTime: number): GridResponse =
 }
 
 // null вместо ответов 400 и 404
-export const getMockFeedMethod = (id: string | null, next: boolean): FeedResponse | null => {
+export const getMockMigrationMethodFeedEntry = (id: string | null, next: boolean): FeedResponse | null => {
   let method = METHODS_MOCK[0]
 
   if (id === null) {

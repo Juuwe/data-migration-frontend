@@ -1,16 +1,16 @@
 import axios from 'axios'
 
-export const getHttpStatus = (error: unknown): number | undefined =>
+export const getMigrationMethodsHttpStatus = (error: unknown): number | undefined =>
   axios.isAxiosError(error) ? error.response?.status : undefined
 
 // Прокси Vite возвращает 5xx, если бэкенд не запущен.
-export const isBackendUnavailable = (error: unknown): boolean => {
-  const status = getHttpStatus(error)
+export const isMigrationMethodsBackendUnavailable = (error: unknown): boolean => {
+  const status = getMigrationMethodsHttpStatus(error)
   return status === undefined || status >= 500
 }
 
-export const getRequestErrorMessage = (error: unknown, fallback: string): string => {
-  const status = getHttpStatus(error)
+export const getMigrationMethodsRequestErrorMessage = (error: unknown, fallback: string): string => {
+  const status = getMigrationMethodsHttpStatus(error)
 
   switch (status) {
     case 400:
