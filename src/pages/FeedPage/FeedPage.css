@@ -248,6 +248,10 @@
 }
 
 @media (min-width: 700px) {
+  .feed-video--tauri {
+    object-fit: contain;
+  }
+
   .content-bottom-group {
     padding: 90px 160px calc(100px + var(--safe-bottom)) 28px;
   }

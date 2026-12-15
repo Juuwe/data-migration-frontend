@@ -51,7 +51,7 @@ export const FeedPage: FC = () => {
     <>
       <div className="media-container">
         <video
-          className="feed-video"
+          className={IS_TAURI ? 'feed-video feed-video--tauri' : 'feed-video'}
           src={resolveVideoUrl(method.video_url)}
           autoPlay
           loop
