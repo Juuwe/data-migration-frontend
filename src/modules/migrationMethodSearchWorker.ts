@@ -30,7 +30,7 @@ const rejectAll = (error: Error) => {
 const getWorker = (): Worker => {
   if (worker) return worker
 
-  worker = new Worker(new URL('../workers/search.worker.ts', import.meta.url), { type: 'module' })
+  worker = new Worker(new URL('../workers/migrationMethodSearch.worker.ts', import.meta.url), { type: 'module' })
 
   worker.onmessage = (event: MessageEvent<{ type: string; data: any }>) => {
     const { type, data } = event.data

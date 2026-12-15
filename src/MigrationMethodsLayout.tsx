@@ -5,8 +5,8 @@ import { MigrationMethodsNavigation } from './components/MigrationMethodsNavigat
 import { MigrationMethodsHeader } from './components/MigrationMethodsHeader/MigrationMethodsHeader'
 import { useAppDispatch, useAppSelector } from './modules/migrationMethodsHooks'
 import { IS_TAURI } from './modules/migrationMethodsTauriConfig'
-import { ROUTES } from './Routes'
-import { getFeedMethod } from './slices/methodsSlice'
+import { ROUTES } from './MigrationMethodsRoutes'
+import { getFeedMethod } from './slices/migrationMethodsSlice'
 import './MigrationMethodsLayout.css'
 import './styles/desktop-site.css'
 

@@ -4,7 +4,7 @@ import { cosineSimilarity } from '../modules/migrationMethodMath'
 import { getEnglishDescription } from '../modules/migrationMethodSearchDescriptions'
 import { requestImageEmbedding } from '../modules/migrationMethodSearchWorker'
 import { useAppDispatch, useAppSelector } from '../modules/migrationMethodsHooks'
-import { loadTextEmbeddings } from '../slices/searchSlice'
+import { loadTextEmbeddings } from '../slices/migrationMethodSearchSlice'
 import type { MigrationMethod } from '../modules/migrationMethodTypes'
 
 export interface SearchableMethod extends MigrationMethod {

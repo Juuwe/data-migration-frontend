@@ -1,7 +1,7 @@
 import type { FC } from 'react'
 import { Link } from 'react-router-dom'
 
-import { ROUTES } from '../../Routes'
+import { ROUTES } from '../../MigrationMethodsRoutes'
 import './MigrationMethodsHeader.css'
 
 // Верхняя навигация классического сайта — показывается только в нативном клиенте.
