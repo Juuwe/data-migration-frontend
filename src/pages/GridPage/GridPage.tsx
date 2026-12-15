@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useState, type FC } from 'react'
+import { useEffect, useState, type FC } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { MethodCard } from '../../components/MethodCard/MethodCard'
 import { TimeRangeFilter } from '../../components/TimeRangeFilter/TimeRangeFilter'
