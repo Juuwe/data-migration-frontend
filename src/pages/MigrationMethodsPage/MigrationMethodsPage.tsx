@@ -3,8 +3,8 @@ import { Alert, Button } from 'react-bootstrap'
 import { useSearchParams } from 'react-router-dom'
 
 import { MigrationMethodCard } from '../../components/MigrationMethodCard/MigrationMethodCard'
-import { Pagination } from '../../components/Pagination/Pagination'
-import { GridSkeleton } from '../../components/Skeletons/Skeletons'
+import { MigrationMethodsPagination } from '../../components/MigrationMethodsPagination/MigrationMethodsPagination'
+import { MigrationMethodsGridSkeleton } from '../../components/MigrationMethodsSkeletons/MigrationMethodsSkeletons'
 import { MigrationMethodImageSearch } from '../../components/MigrationMethodImageSearch/MigrationMethodImageSearch'
 import { MigrationMethodTimeFilter } from '../../components/MigrationMethodTimeFilter/MigrationMethodTimeFilter'
 import { formatTimeParam, MIN_GAP, SLIDER_MAX, SLIDER_MIN } from '../../modules/migrationMethodFilters'
@@ -18,7 +18,7 @@ import {
   setFilters,
   setMaxTime,
   setMinTime,
-} from '../../slices/methodsSlice'
+} from '../../slices/migrationMethodsSlice'
 import './MigrationMethodsPage.css'
 
 const parseRange = (searchParams: URLSearchParams) => {
@@ -155,7 +155,7 @@ export const MigrationMethodsPage: FC = () => {
         {error && !loading ? <Alert variant="danger" className="grid-alert">{error}</Alert> : null}
 
         {!loaded ? (
-          <GridSkeleton />
+          <MigrationMethodsGridSkeleton />
         ) : visibleMethods.length ? (
           visibleMethods.map((method) => (
             <MigrationMethodCard
@@ -179,7 +179,7 @@ export const MigrationMethodsPage: FC = () => {
       </section>
 
       {!isImageSearchActive ? (
-        <Pagination
+        <MigrationMethodsPagination
           currentPage={page}
           totalPages={totalPages}
           onPageChange={handlePageChange}

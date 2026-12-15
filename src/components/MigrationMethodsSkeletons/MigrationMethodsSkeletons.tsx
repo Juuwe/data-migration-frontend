@@ -1,8 +1,8 @@
 import type { FC } from 'react'
 
-import './Skeletons.css'
+import './MigrationMethodsSkeletons.css'
 
-export const GridSkeleton: FC = () => (
+export const MigrationMethodsGridSkeleton: FC = () => (
   <>
     {Array.from({ length: 6 }, (_, index) => (
       <div className="skeleton-card" key={index} aria-hidden="true">
@@ -14,7 +14,7 @@ export const GridSkeleton: FC = () => (
   </>
 )
 
-export const FeedSkeleton: FC = () => (
+export const MigrationMethodFeedSkeleton: FC = () => (
   <div className="feed-skeleton" aria-label="Загрузка метода миграции">
     <div className="skeleton-block feed-skeleton-video" />
 
@@ -31,7 +31,7 @@ export const FeedSkeleton: FC = () => (
   </div>
 )
 
-export const AddSkeleton: FC = () => (
+export const AddMigrationMethodSkeleton: FC = () => (
   <div className="add-form" aria-label="Загрузка черновика">
     {Array.from({ length: 3 }, (_, index) => (
       <div className="skeleton-panel" key={index} aria-hidden="true">
@@ -43,7 +43,7 @@ export const AddSkeleton: FC = () => (
   </div>
 )
 
-export const LoginSkeleton: FC = () => (
+export const MigrationMethodsLoginSkeleton: FC = () => (
   <div className="login-card" aria-label="Загрузка входа">
     <div className="skeleton-block skeleton-login-title" />
 

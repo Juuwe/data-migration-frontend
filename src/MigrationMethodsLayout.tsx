@@ -3,8 +3,8 @@ import { Outlet, useLocation } from 'react-router-dom'
 
 import { MigrationMethodsNavigation } from './components/MigrationMethodsNavigation/MigrationMethodsNavigation'
 import { useAppDispatch, useAppSelector } from './modules/migrationMethodsHooks'
-import { ROUTES } from './Routes'
-import { getFeedMethod } from './slices/methodsSlice'
+import { ROUTES } from './MigrationMethodsRoutes'
+import { getFeedMethod } from './slices/migrationMethodsSlice'
 import './MigrationMethodsLayout.css'
 
 export const MigrationMethodsLayout: FC = () => {
