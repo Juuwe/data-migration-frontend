@@ -26,7 +26,7 @@ export const BottomNav: FC = () => {
   const filters = useAppSelector((state) => state.methods.filters)
   const gridTo = `${ROUTES.GRID}?min_time=${filters.minTime}&max_time=${filters.maxTime}`
 
-  const items: NavItem[] = [
+  const navigationItems: NavItem[] = [
     {
       key: 'FEED',
       icon: 'bi-play-btn',
@@ -48,7 +48,7 @@ export const BottomNav: FC = () => {
   ]
 
   if (!isAuthenticated) {
-    items.push({
+    navigationItems.push({
       key: 'LOGIN',
       icon: 'bi-box-arrow-in-right',
       to: ROUTES.LOGIN,
@@ -78,7 +78,7 @@ export const BottomNav: FC = () => {
 
   return (
     <nav className="bottom-nav">
-      {items.map(({ key, icon, to, active }) => (
+      {navigationItems.map(({ key, icon, to, active }) => (
         <Link
           key={key}
           to={to}
