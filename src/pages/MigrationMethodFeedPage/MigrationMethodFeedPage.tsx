@@ -1,11 +1,11 @@
 import { useEffect, useState, type FC } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 
-import { FeedSkeleton } from '../../components/Skeletons/Skeletons'
+import { MigrationMethodFeedSkeleton } from '../../components/MigrationMethodsSkeletons/MigrationMethodsSkeletons'
 import { DEFAULT_VIDEO, resolveVideoUrl } from '../../modules/migrationMethodMedia'
 import { useAppDispatch, useAppSelector } from '../../modules/migrationMethodsHooks'
-import { ROUTES } from '../../Routes'
-import { getFeedMethod, setMethodLike } from '../../slices/methodsSlice'
+import { ROUTES } from '../../MigrationMethodsRoutes'
+import { getFeedMethod, setMethodLike } from '../../slices/migrationMethodsSlice'
 import './MigrationMethodFeedPage.css'
 
 export const MigrationMethodFeedPage: FC = () => {
@@ -32,7 +32,7 @@ export const MigrationMethodFeedPage: FC = () => {
   }, [dispatch, feedKey, id, next, requestKey])
 
   if (!method) {
-    return error && !loading ? <p className="feed-error feed-error-page">{error}</p> : <FeedSkeleton />
+    return error && !loading ? <p className="feed-error feed-error-page">{error}</p> : <MigrationMethodFeedSkeleton />
   }
 
   const expanded = expandedId === method.id

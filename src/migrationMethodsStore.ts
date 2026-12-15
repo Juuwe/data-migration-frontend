@@ -1,8 +1,8 @@
 import { configureStore } from '@reduxjs/toolkit'
 
-import draftReducer from './slices/draftSlice'
-import methodsReducer from './slices/methodsSlice'
-import userReducer from './slices/userSlice'
+import draftReducer from './slices/migrationMethodDraftSlice'
+import methodsReducer from './slices/migrationMethodsSlice'
+import userReducer from './slices/migrationMethodsUserSlice'
 
 export const store = configureStore({
   reducer: {

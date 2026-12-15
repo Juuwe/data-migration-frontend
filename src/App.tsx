@@ -5,7 +5,7 @@ import { AddMigrationMethodPage } from './pages/AddMigrationMethodPage/AddMigrat
 import { MigrationMethodFeedPage } from './pages/MigrationMethodFeedPage/MigrationMethodFeedPage'
 import { MigrationMethodsPage } from './pages/MigrationMethodsPage/MigrationMethodsPage'
 import { MigrationMethodsLoginPage } from './pages/MigrationMethodsLoginPage/MigrationMethodsLoginPage'
-import { ROUTES } from './Routes'
+import { ROUTES } from './MigrationMethodsRoutes'
 
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
 
