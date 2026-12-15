@@ -1,5 +1,5 @@
-import { IS_STATIC_MODE } from './env'
-import { IS_TAURI, TAURI_S3_BASE } from './tauriConfig'
+import { IS_STATIC_MODE } from './migrationMethodsEnv'
+import { IS_TAURI, TAURI_S3_BASE } from './migrationMethodsTauriConfig'
 
 const BASE_URL = import.meta.env.BASE_URL
 

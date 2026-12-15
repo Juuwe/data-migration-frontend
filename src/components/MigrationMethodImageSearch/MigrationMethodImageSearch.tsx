@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FC } from 'react'
 
-import './ImageSearch.css'
+import './MigrationMethodImageSearch.css'
 
 interface Props {
   ready: boolean
@@ -15,7 +15,7 @@ interface Props {
 
 // Порог и TopK зафиксированы в коде (см. useMigrationMethodImageSearch),
 // поэтому в интерфейсе они только отображаются.
-export const ImageSearch: FC<Props> = ({
+export const MigrationMethodImageSearch: FC<Props> = ({
   ready,
   progress,
   imageUrl,

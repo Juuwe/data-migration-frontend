@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 import type { HandlerCredentials, SerializerTokenResponse } from '../api/Api'
-import { API_BASE } from './tauriConfig'
+import { API_BASE } from './migrationMethodsTauriConfig'
 
 // Авторизация и деавторизация идут напрямую через axios, без кодогенерации и thunk.
 const authClient = axios.create({ baseURL: API_BASE || '/', timeout: 6000 })
