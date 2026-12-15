@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit'
 
-import { requestTextEmbeddings } from '../modules/migrationMethodSearchWorker'
+import { requestMigrationMethodTextEmbeddings } from '../modules/migrationMethodSearchWorker'
 import type { RootState } from '../migrationMethodsStore'
 
 export interface TextEmbedding {
@@ -31,7 +31,7 @@ export const loadTextEmbeddings = createAsyncThunk<
   'search/loadTextEmbeddings',
   async (methodDescriptions, { dispatch, rejectWithValue }) => {
     try {
-      const embeddings = await requestTextEmbeddings(methodDescriptions, (progress) => {
+      const embeddings = await requestMigrationMethodTextEmbeddings(methodDescriptions, (progress) => {
         dispatch(setSearchProgress(progress))
       })
       return { methodDescriptions, embeddings }

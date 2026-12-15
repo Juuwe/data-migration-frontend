@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 
 import { cosineSimilarity } from '../modules/migrationMethodMath'
-import { getEnglishDescription } from '../modules/migrationMethodSearchDescriptions'
-import { requestImageEmbedding } from '../modules/migrationMethodSearchWorker'
+import { getMigrationMethodEnglishDescription } from '../modules/migrationMethodSearchDescriptions'
+import { requestMigrationMethodImageEmbedding } from '../modules/migrationMethodSearchWorker'
 import { useAppDispatch, useAppSelector } from '../modules/migrationMethodsHooks'
 import { loadTextEmbeddings } from '../slices/migrationMethodSearchSlice'
 import type { MigrationMethod } from '../modules/migrationMethodTypes'
@@ -39,7 +39,7 @@ export const useMigrationMethodImageSearch = (methods: MigrationMethod[]) => {
     () =>
       methods.map((method) => ({
         id: method.id,
-        description: getEnglishDescription(method.description_en),
+        description: getMigrationMethodEnglishDescription(method.description_en),
       })),
     [methods],
   )
@@ -87,7 +87,7 @@ export const useMigrationMethodImageSearch = (methods: MigrationMethod[]) => {
     })
 
     try {
-      setImageEmbedding(await requestImageEmbedding(file))
+      setImageEmbedding(await requestMigrationMethodImageEmbedding(file))
     } catch (error) {
       setImageError(error instanceof Error ? error.message : 'Не удалось обработать изображение')
     }

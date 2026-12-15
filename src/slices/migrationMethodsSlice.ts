@@ -1,11 +1,11 @@
 import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit'
 
 import { api } from '../api'
-import { toFeedMethod, toMigrationMethod } from '../modules/migrationMethodAdapters'
-import { getRequestErrorMessage, isBackendUnavailable } from '../modules/migrationMethodApiError'
+import { toMigrationMethodFeedEntry, toMigrationMethod } from '../modules/migrationMethodAdapters'
+import { getMigrationMethodsRequestErrorMessage, isMigrationMethodsBackendUnavailable } from '../modules/migrationMethodApiError'
 import { IS_STATIC_MODE } from '../modules/migrationMethodsEnv'
 import { IS_TAURI } from '../modules/migrationMethodsTauriConfig'
-import { getMockFeedMethod, getMockMethods } from '../modules/migrationMethodsApi'
+import { getMockMigrationMethodFeedEntry, getMockMigrationMethods } from '../modules/migrationMethodsApi'
 import { DEFAULT_MAX_TIME, DEFAULT_MIN_TIME } from '../modules/migrationMethodsMock'
 import type { FeedMethod, GridResponse, MigrationMethod } from '../modules/migrationMethodTypes'
 import type { RootState } from '../migrationMethodsStore'
@@ -69,7 +69,7 @@ export const getMethods = createAsyncThunk<
 
   // GitHub Pages работает без бэкенда: гость получает только mock-коллекцию.
   if (!IS_TAURI && IS_STATIC_MODE && !user.isAuthenticated) {
-    return getMockMethods(filters.minTime, filters.maxTime, page, limit)
+    return getMockMigrationMethods(filters.minTime, filters.maxTime, page, limit)
   }
 
   try {
@@ -91,10 +91,10 @@ export const getMethods = createAsyncThunk<
     }
   } catch (error) {
     // Mock-коллекция доступна только гостю и только при недоступном бэкенде.
-    if (!IS_TAURI && !user.isAuthenticated && isBackendUnavailable(error)) {
-      return getMockMethods(filters.minTime, filters.maxTime, page, limit)
+    if (!IS_TAURI && !user.isAuthenticated && isMigrationMethodsBackendUnavailable(error)) {
+      return getMockMigrationMethods(filters.minTime, filters.maxTime, page, limit)
     }
-    return rejectWithValue(getRequestErrorMessage(error, 'Не удалось загрузить методы миграции'))
+    return rejectWithValue(getMigrationMethodsRequestErrorMessage(error, 'Не удалось загрузить методы миграции'))
   }
 })
 
@@ -114,7 +114,7 @@ export const getFeedMethod = createAsyncThunk<
   }
 
   if (!IS_TAURI && IS_STATIC_MODE && !user.isAuthenticated) {
-    return getMockFeedMethod(id, next)?.method ?? null
+    return getMockMigrationMethodFeedEntry(id, next)?.method ?? null
   }
 
   try {
@@ -122,12 +122,12 @@ export const getFeedMethod = createAsyncThunk<
       id: methodId,
       next: next ? true : undefined,
     })
-    return response.data.method ? toFeedMethod(response.data.method) : null
+    return response.data.method ? toMigrationMethodFeedEntry(response.data.method) : null
   } catch (error) {
-    if (!IS_TAURI && !user.isAuthenticated && isBackendUnavailable(error)) {
-      return getMockFeedMethod(id, next)?.method ?? null
+    if (!IS_TAURI && !user.isAuthenticated && isMigrationMethodsBackendUnavailable(error)) {
+      return getMockMigrationMethodFeedEntry(id, next)?.method ?? null
     }
-    return rejectWithValue(getRequestErrorMessage(error, 'Не удалось загрузить метод миграции'))
+    return rejectWithValue(getMigrationMethodsRequestErrorMessage(error, 'Не удалось загрузить метод миграции'))
   }
 })
 
@@ -150,7 +150,7 @@ export const setMethodLike = createAsyncThunk<
       likes_count: method.likes_count ?? 0,
     }
   } catch (error) {
-    return rejectWithValue(getRequestErrorMessage(error, 'Не удалось изменить лайк'))
+    return rejectWithValue(getMigrationMethodsRequestErrorMessage(error, 'Не удалось изменить лайк'))
   }
 })
 
@@ -161,7 +161,7 @@ export const deleteMethod = createAsyncThunk<number, number, { rejectValue: stri
       await api.api.methodsDelete(id)
       return id
     } catch (error) {
-      return rejectWithValue(getRequestErrorMessage(error, 'Не удалось удалить метод миграции'))
+      return rejectWithValue(getMigrationMethodsRequestErrorMessage(error, 'Не удалось удалить метод миграции'))
     }
   },
 )
