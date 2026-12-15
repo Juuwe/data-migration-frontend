@@ -1,7 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { AppLayout } from './AppLayout'
-import { FeedPage } from './pages/FeedPage/FeedPage'
-import { GridPage } from './pages/GridPage/GridPage'
+import { MigrationMethodFeedPage } from './pages/MigrationMethodFeedPage/MigrationMethodFeedPage'
+import { MigrationMethodsPage } from './pages/MigrationMethodsPage/MigrationMethodsPage'
 import { ROUTES } from './Routes'
 
 function App() {
@@ -9,8 +9,8 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route element={<AppLayout />}>
-          <Route path={ROUTES.FEED} element={<FeedPage />} />
-          <Route path={ROUTES.GRID} element={<GridPage />} />
+          <Route path={ROUTES.FEED} element={<MigrationMethodFeedPage />} />
+          <Route path={ROUTES.GRID} element={<MigrationMethodsPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

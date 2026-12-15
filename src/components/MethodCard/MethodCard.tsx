@@ -14,8 +14,8 @@ interface Props {
 }
 
 export const MethodCard: FC<Props> = ({ id, title, image_url, likes_count, time_in_gb }) => (
-  <Card as="article" className="service-card">
-    <Link to={`${ROUTES.FEED}?id=${id}`} className="service-card-link">
+  <Card as="article" className="migration-method-card">
+    <Link to={`${ROUTES.FEED}?id=${id}`} className="migration-method-card-link">
       <div className="card-media">
         <img src={image_url || DEFAULT_IMAGE} alt={title} className="card-img" />
         <div className="card-like-badge" aria-label={`Количество лайков: ${likes_count}`}>

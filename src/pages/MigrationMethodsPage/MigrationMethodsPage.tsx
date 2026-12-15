@@ -1,13 +1,13 @@
-import { useEffect, useEffectEvent, useState, type FC } from 'react'
+import { useEffect, useState, type FC } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { MethodCard } from '../../components/MethodCard/MethodCard'
 import { TimeRangeFilter } from '../../components/TimeRangeFilter/TimeRangeFilter'
 import { getMethods } from '../../modules/methodsApi'
 import { DEFAULT_MAX_TIME, DEFAULT_MIN_TIME } from '../../modules/mock'
 import type { MigrationMethod } from '../../modules/types'
-import './GridPage.css'
+import './MigrationMethodsPage.css'
 
-export const GridPage: FC = () => {
+export const MigrationMethodsPage: FC = () => {
   const [searchParams, setSearchParams] = useSearchParams()
   const [minTime, setMinTime] = useState(DEFAULT_MIN_TIME)
   const [maxTime, setMaxTime] = useState(DEFAULT_MAX_TIME)
@@ -42,7 +42,7 @@ export const GridPage: FC = () => {
         {methods.length ? (
           methods.map((method) => <MethodCard key={method.id} {...method} />)
         ) : (
-          <p className="no-data">Услуги миграции не найдены</p>
+          <p className="no-data">Методы миграции данных не найдены</p>
         )}
       </section>
     </>

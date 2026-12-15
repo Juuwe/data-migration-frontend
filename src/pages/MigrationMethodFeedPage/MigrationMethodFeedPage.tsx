@@ -4,14 +4,14 @@ import { getFeedMethod } from '../../modules/methodsApi'
 import { DEFAULT_VIDEO } from '../../modules/media'
 import type { FeedMethod } from '../../modules/types'
 import { ROUTES } from '../../Routes'
-import './FeedPage.css'
+import './MigrationMethodFeedPage.css'
 
-export const FeedPage: FC = () => {
+export const MigrationMethodFeedPage: FC = () => {
   const [searchParams] = useSearchParams()
   const id = searchParams.get('id')
   const next = searchParams.get('next') === 'true'
   const [method, setMethod] = useState<FeedMethod | null>(null)
-  // Храним id раскрытой услуги, чтобы при переходе к следующей описание снова было свернуто
+  // Храним id раскрытого метода миграции, чтобы при переходе к следующему описание снова было свернуто
   const [expandedId, setExpandedId] = useState<number | null>(null)
 
   useEffect(() => {
