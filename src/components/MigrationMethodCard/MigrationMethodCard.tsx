@@ -1,9 +1,9 @@
 import type { FC } from 'react'
 import { Card } from 'react-bootstrap'
 import { Link } from 'react-router-dom'
-import { DEFAULT_IMAGE } from '../../modules/media'
+import { DEFAULT_IMAGE } from '../../modules/migrationMethodMedia'
 import { ROUTES } from '../../Routes'
-import './MethodCard.css'
+import './MigrationMethodCard.css'
 
 interface Props {
   id: number
@@ -13,7 +13,7 @@ interface Props {
   time_in_gb: number | null
 }
 
-export const MethodCard: FC<Props> = ({ id, title, image_url, likes_count, time_in_gb }) => (
+export const MigrationMethodCard: FC<Props> = ({ id, title, image_url, likes_count, time_in_gb }) => (
   <Card as="article" className="migration-method-card">
     <Link to={`${ROUTES.FEED}?id=${id}`} className="migration-method-card-link">
       <div className="card-media">

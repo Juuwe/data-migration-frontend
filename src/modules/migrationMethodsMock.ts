@@ -1,4 +1,4 @@
-import type { MigrationMethod } from './types'
+import type { MigrationMethod } from './migrationMethodTypes'
 
 const MINIO_URL = 'http://localhost:9010/data-migration-service'
 

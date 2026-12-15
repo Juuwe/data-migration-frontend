@@ -1,8 +1,8 @@
 import { useEffect, useState, type FC } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { getFeedMethod } from '../../modules/methodsApi'
-import { DEFAULT_VIDEO } from '../../modules/media'
-import type { FeedMethod } from '../../modules/types'
+import { getFeedMethod } from '../../modules/migrationMethodsApi'
+import { DEFAULT_VIDEO } from '../../modules/migrationMethodMedia'
+import type { FeedMethod } from '../../modules/migrationMethodTypes'
 import { ROUTES } from '../../Routes'
 import './MigrationMethodFeedPage.css'
 

@@ -1,7 +1,7 @@
 import type { FC } from 'react'
 import { NavLink } from 'react-router-dom'
 import { ROUTES, ROUTE_LABELS, type RouteKeyType } from '../../Routes'
-import './BottomNav.css'
+import './MigrationMethodsNavigation.css'
 
 interface NavItem {
   key: RouteKeyType
@@ -16,7 +16,7 @@ const NAV_ITEMS: NavItem[] = [
   { key: 'LOGIN', icon: 'bi-box-arrow-in-right', disabled: true },
 ]
 
-export const BottomNav: FC = () => (
+export const MigrationMethodsNavigation: FC = () => (
   <nav className="bottom-nav">
     {NAV_ITEMS.map(({ key, icon, disabled }) =>
       disabled ? (

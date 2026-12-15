@@ -23,7 +23,7 @@ npm run dev
 
 Интерфейс повторяет страницы ленты и плитки из SSR-версии бэкенда. Внизу всех страниц панель навигации: «Лента», «Добавить», «Плитка», «Вход». Для гостя доступны только «Лента» и «Плитка».
 
-Данные карточек берутся из mock-коллекции `src/modules/mock.ts`, изображения и видео загружаются из MinIO. Функции в `src/modules/methodsApi.ts` повторяют `GET /api/methods` и `GET /api/methods/feed`.
+Данные карточек берутся из mock-коллекции `src/modules/migrationMethodsMock.ts`, изображения и видео загружаются из MinIO. Функции в `src/modules/migrationMethodsApi.ts` повторяют `GET /api/methods` и `GET /api/methods/feed`.
 
 ### Лента — `/feed?id={id}&next=true`
 
