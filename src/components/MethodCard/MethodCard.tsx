@@ -59,8 +59,8 @@ export const MethodCard: FC<Props> = ({
           type="button"
           className="card-delete-btn"
           onClick={onDelete}
-          aria-label={`Удалить услугу ${title}`}
-          title="Удалить услугу"
+          aria-label={`Удалить метод миграции ${title}`}
+          title="Удалить метод миграции"
         >
           <i className="bi bi-trash" aria-hidden="true"></i>
         </button>

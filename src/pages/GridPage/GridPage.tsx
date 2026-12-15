@@ -124,7 +124,7 @@ export const GridPage: FC = () => {
   }
 
   const handleDelete = async (id: number, title: string) => {
-    if (!window.confirm(`Удалить услугу «${title}»?`)) return
+    if (!window.confirm(`Удалить метод миграции «${title}»?`)) return
 
     try {
       await dispatch(deleteMethod(id)).unwrap()
@@ -163,7 +163,7 @@ export const GridPage: FC = () => {
         <div className="search-panel-footer">
           {isImageSearchActive ? (
             <span className="search-results-note">
-              Похожих услуг по фото: {imageSearch.results.length}
+              Похожих методов миграции по фото: {imageSearch.results.length}
             </span>
           ) : null}
           <Button
@@ -200,7 +200,7 @@ export const GridPage: FC = () => {
           <p className="no-data">
             {isImageSearchActive
               ? `По изображению ничего не найдено. Порог сходства ${imageSearch.threshold.toFixed(2)}, TopK ${imageSearch.topK}.`
-              : 'Услуги миграции не найдены'}
+              : 'Методы миграции данных не найдены'}
           </p>
         )}
       </section>

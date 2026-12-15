@@ -23,7 +23,7 @@ export const FeedPage: FC = () => {
   const isAuthenticated = useAppSelector((state) => state.user.isAuthenticated)
   const requestKey = `${id ?? ''}:${next ? 'next' : 'current'}`
 
-  // Храним id раскрытой услуги, чтобы при переходе к следующей описание снова было свернуто
+  // Храним id раскрытого метода миграции, чтобы при переходе к следующему описание снова было свернуто
   const [expandedId, setExpandedId] = useState<number | null>(null)
 
   useEffect(() => {

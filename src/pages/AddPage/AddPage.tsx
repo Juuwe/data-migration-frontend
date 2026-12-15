@@ -30,7 +30,7 @@ const PublishForm: FC<PublishFormProps> = ({ draft, loading }) => {
     const parsedReliability = Number.parseFloat(reliability)
 
     if (!description.trim()) {
-      dispatch(setDraftError('Введите краткое описание услуги'))
+      dispatch(setDraftError('Введите краткое описание метода миграции'))
       return
     }
     if (!Number.isFinite(parsedTime) || parsedTime <= 0) {
@@ -163,7 +163,7 @@ export const AddPage: FC = () => {
     event.preventDefault()
 
     if (!title.trim()) {
-      dispatch(setDraftError('Введите название услуги'))
+      dispatch(setDraftError('Введите название метода миграции'))
       return
     }
     if (!image || !video) {
@@ -181,7 +181,7 @@ export const AddPage: FC = () => {
 
   return (
     <section className="add-page">
-      <h2 className="add-title">Добавление услуги</h2>
+      <h2 className="add-title">Добавление метода миграции</h2>
 
       {error ? <Alert variant="danger">{error}</Alert> : null}
 
@@ -190,7 +190,7 @@ export const AddPage: FC = () => {
       ) : draft === null ? (
         <Form className="add-form" onSubmit={handleCreate}>
           <div className="add-section">
-            <h3 className="add-section-title">Карточка услуги</h3>
+            <h3 className="add-section-title">Карточка метода миграции</h3>
 
             <Form.Group controlId="draft-title">
               <Form.Label>Название</Form.Label>
