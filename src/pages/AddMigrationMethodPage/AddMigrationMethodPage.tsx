@@ -8,7 +8,7 @@ import { DEFAULT_IMAGE, DEFAULT_VIDEO, resolveImageUrl, resolveVideoUrl } from '
 import type { MigrationMethod } from '../../modules/types'
 import { ROUTES } from '../../Routes'
 import { createDraft, getDraft, publishDraft, setDraftError } from '../../slices/draftSlice'
-import './AddPage.css'
+import './AddMigrationMethodPage.css'
 
 interface PublishFormProps {
   draft: MigrationMethod
@@ -140,7 +140,7 @@ const PublishForm: FC<PublishFormProps> = ({ draft, loading }) => {
   )
 }
 
-export const AddPage: FC = () => {
+export const AddMigrationMethodPage: FC = () => {
   const dispatch = useAppDispatch()
   const isAuthenticated = useAppSelector((state) => state.user.isAuthenticated)
   const { draft, loading, loaded, error } = useAppSelector((state) => state.draft)

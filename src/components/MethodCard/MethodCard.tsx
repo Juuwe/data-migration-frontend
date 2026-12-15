@@ -25,8 +25,8 @@ export const MethodCard: FC<Props> = ({
   score,
   onDelete,
 }) => (
-  <Card as="article" className="service-card">
-    <Link to={`${ROUTES.FEED}?id=${id}`} className="service-card-link">
+  <Card as="article" className="migration-method-card">
+    <Link to={`${ROUTES.FEED}?id=${id}`} className="migration-method-card-link">
       <div className="card-media">
         <img
           src={resolveImageUrl(image_url)}

@@ -8,7 +8,7 @@ import { GridSkeleton } from '../../components/Skeletons/Skeletons'
 import { ImageSearch } from '../../components/ImageSearch/ImageSearch'
 import { TimeRangeFilter } from '../../components/TimeRangeFilter/TimeRangeFilter'
 import { formatTimeParam, MIN_GAP, SLIDER_MAX, SLIDER_MIN } from '../../modules/filters'
-import { useServiceImageSearch } from '../../hooks/useServiceImageSearch'
+import { useMigrationMethodImageSearch } from '../../hooks/useMigrationMethodImageSearch'
 import { useAppDispatch, useAppSelector } from '../../modules/hooks'
 import { DEFAULT_MAX_TIME, DEFAULT_MIN_TIME } from '../../modules/mock'
 import {
@@ -19,7 +19,7 @@ import {
   setMaxTime,
   setMinTime,
 } from '../../slices/methodsSlice'
-import './GridPage.css'
+import './MigrationMethodsPage.css'
 
 const parseRange = (searchParams: URLSearchParams) => {
   if (!searchParams.has('min_time') && !searchParams.has('max_time')) {
@@ -46,7 +46,7 @@ const parsePage = (searchParams: URLSearchParams) => {
   return Number.isInteger(page) && page > 0 ? page : 1
 }
 
-export const GridPage: FC = () => {
+export const MigrationMethodsPage: FC = () => {
   const dispatch = useAppDispatch()
   const [searchParams, setSearchParams] = useSearchParams()
   const filters = useAppSelector((state) => state.methods.filters)
@@ -56,7 +56,7 @@ export const GridPage: FC = () => {
   const isAuthenticated = useAppSelector((state) => state.user.isAuthenticated)
   const [submitting, setSubmitting] = useState(false)
   const [photoFile, setPhotoFile] = useState<File | null>(null)
-  const imageSearch = useServiceImageSearch(methods)
+  const imageSearch = useMigrationMethodImageSearch(methods)
   const isImageSearchActive = Boolean(imageSearch.imageEmbedding)
   const visibleMethods = isImageSearchActive ? imageSearch.results : methods
 

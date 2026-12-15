@@ -16,7 +16,7 @@ export const SIMILARITY_THRESHOLD = 0.06
 
 export const MAX_RESULTS = 5
 
-export const useServiceImageSearch = (methods: MigrationMethod[]) => {
+export const useMigrationMethodImageSearch = (methods: MigrationMethod[]) => {
   const dispatch = useAppDispatch()
   const textEmbeddings = useAppSelector((state) => state.search.textEmbeddings)
   const loading = useAppSelector((state) => state.search.loading)

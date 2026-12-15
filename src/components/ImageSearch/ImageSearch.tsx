@@ -14,7 +14,7 @@ interface Props {
   onReset: () => void
 }
 
-// Порог и TopK зафиксированы в коде (см. useServiceImageSearch),
+// Порог и TopK зафиксированы в коде (см. useMigrationMethodImageSearch),
 // поэтому в интерфейсе они только отображаются.
 export const ImageSearch: FC<Props> = ({
   ready,
