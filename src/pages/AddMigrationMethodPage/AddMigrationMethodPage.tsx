@@ -2,12 +2,12 @@ import { useEffect, useState, type ChangeEvent, type FC, type FormEvent } from '
 import { Alert, Button, Form } from 'react-bootstrap'
 import { Navigate, useNavigate } from 'react-router-dom'
 
-import { AddSkeleton } from '../../components/Skeletons/Skeletons'
+import { AddMigrationMethodSkeleton } from '../../components/MigrationMethodsSkeletons/MigrationMethodsSkeletons'
 import { useAppDispatch, useAppSelector } from '../../modules/migrationMethodsHooks'
 import { resolveImageUrl, resolveVideoUrl } from '../../modules/migrationMethodMedia'
 import type { MigrationMethod } from '../../modules/migrationMethodTypes'
-import { ROUTES } from '../../Routes'
-import { createDraft, getDraft, publishDraft, setDraftError } from '../../slices/draftSlice'
+import { ROUTES } from '../../MigrationMethodsRoutes'
+import { createDraft, getDraft, publishDraft, setDraftError } from '../../slices/migrationMethodDraftSlice'
 import './AddMigrationMethodPage.css'
 
 interface PublishFormProps {
@@ -169,7 +169,7 @@ export const AddMigrationMethodPage: FC = () => {
       {error ? <Alert variant="danger">{error}</Alert> : null}
 
       {!loaded || (loading && draft === null) ? (
-        <AddSkeleton />
+        <AddMigrationMethodSkeleton />
       ) : draft === null ? (
         <Form className="add-form" onSubmit={handleCreate}>
           <div className="add-section">

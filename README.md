@@ -54,7 +54,7 @@ API_SWAGGER_URL=http://localhost:8081/docs/swagger.yaml npm run generate-api
 
 ## Redux Toolkit
 
-Хранилище описано в `src/store.ts`, слайсы — в `src/slices`:
+Хранилище описано в `src/migrationMethodsStore.ts`, слайсы — в `src/slices`:
 
 - `methodsSlice` — фильтр по времени, список методов миграции, лента, лайки и удаление; запросы к домену методов миграции выполняются через `createAsyncThunk` и сгенерированный axios-клиент;
 - `draftSlice` — черновик пользователя, создание и публикация метода миграции;

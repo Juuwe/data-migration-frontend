@@ -2,15 +2,15 @@ import { useState, type FC, type FormEvent } from 'react'
 import { Alert, Button, Form } from 'react-bootstrap'
 import { Navigate, useNavigate } from 'react-router-dom'
 
-import { LoginSkeleton } from '../../components/Skeletons/Skeletons'
+import { MigrationMethodsLoginSkeleton } from '../../components/MigrationMethodsSkeletons/MigrationMethodsSkeletons'
 import { getHttpStatus } from '../../modules/migrationMethodApiError'
 import { loginRequest } from '../../modules/migrationMethodAuthApi'
 import { saveSession } from '../../modules/migrationMethodAuthStorage'
 import { useAppDispatch, useAppSelector } from '../../modules/migrationMethodsHooks'
-import { ROUTES } from '../../Routes'
-import { clearDraft } from '../../slices/draftSlice'
-import { invalidateGrid, resetFeed } from '../../slices/methodsSlice'
-import { setAuthError, setAuthLoading, setUser } from '../../slices/userSlice'
+import { ROUTES } from '../../MigrationMethodsRoutes'
+import { clearDraft } from '../../slices/migrationMethodDraftSlice'
+import { invalidateGrid, resetFeed } from '../../slices/migrationMethodsSlice'
+import { setAuthError, setAuthLoading, setUser } from '../../slices/migrationMethodsUserSlice'
 import './MigrationMethodsLoginPage.css'
 
 const getLoginErrorMessage = (error: unknown): string => {
@@ -66,7 +66,7 @@ export const MigrationMethodsLoginPage: FC = () => {
   return (
     <section className="login-page">
       {loading ? (
-        <LoginSkeleton />
+        <MigrationMethodsLoginSkeleton />
       ) : (
         <Form className="login-card" onSubmit={handleSubmit}>
           <h2 className="login-title">Вход</h2>

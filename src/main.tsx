@@ -5,7 +5,7 @@ import 'bootstrap/dist/css/bootstrap.min.css'
 import 'bootstrap-icons/font/bootstrap-icons.min.css'
 import './index.css'
 import App from './App.tsx'
-import { store } from './store'
+import { store } from './migrationMethodsStore'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

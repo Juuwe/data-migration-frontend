@@ -3,7 +3,7 @@ import { Alert } from 'react-bootstrap'
 import { useSearchParams } from 'react-router-dom'
 
 import { MigrationMethodCard } from '../../components/MigrationMethodCard/MigrationMethodCard'
-import { GridSkeleton } from '../../components/Skeletons/Skeletons'
+import { MigrationMethodsGridSkeleton } from '../../components/MigrationMethodsSkeletons/MigrationMethodsSkeletons'
 import { MigrationMethodTimeFilter } from '../../components/MigrationMethodTimeFilter/MigrationMethodTimeFilter'
 import { MIN_GAP, SLIDER_MAX, SLIDER_MIN } from '../../modules/migrationMethodFilters'
 import { useAppDispatch, useAppSelector } from '../../modules/migrationMethodsHooks'
@@ -14,7 +14,7 @@ import {
   setFilters,
   setMaxTime,
   setMinTime,
-} from '../../slices/methodsSlice'
+} from '../../slices/migrationMethodsSlice'
 import './MigrationMethodsPage.css'
 
 const parseRange = (searchParams: URLSearchParams) => {
@@ -96,7 +96,7 @@ export const MigrationMethodsPage: FC = () => {
         {error && !loading ? <Alert variant="danger" className="grid-alert">{error}</Alert> : null}
 
         {!loaded ? (
-          <GridSkeleton />
+          <MigrationMethodsGridSkeleton />
         ) : methods.length ? (
           methods.map((method) => (
             <MigrationMethodCard
