@@ -2,16 +2,16 @@ import { useEffect, useState, type FC } from 'react'
 import { Alert, Button } from 'react-bootstrap'
 import { useSearchParams } from 'react-router-dom'
 
-import { MethodCard } from '../../components/MethodCard/MethodCard'
+import { MigrationMethodCard } from '../../components/MigrationMethodCard/MigrationMethodCard'
 import { Pagination } from '../../components/Pagination/Pagination'
 import { GridSkeleton } from '../../components/Skeletons/Skeletons'
-import { ImageSearch } from '../../components/ImageSearch/ImageSearch'
-import { TimeRangeFilter } from '../../components/TimeRangeFilter/TimeRangeFilter'
-import { formatTimeParam, MIN_GAP, SLIDER_MAX, SLIDER_MIN } from '../../modules/filters'
+import { MigrationMethodImageSearch } from '../../components/MigrationMethodImageSearch/MigrationMethodImageSearch'
+import { MigrationMethodTimeFilter } from '../../components/MigrationMethodTimeFilter/MigrationMethodTimeFilter'
+import { formatTimeParam, MIN_GAP, SLIDER_MAX, SLIDER_MIN } from '../../modules/migrationMethodFilters'
 import { useMigrationMethodImageSearch } from '../../hooks/useMigrationMethodImageSearch'
-import { useAppDispatch, useAppSelector } from '../../modules/hooks'
-import { IS_TAURI } from '../../modules/tauriConfig'
-import { DEFAULT_MAX_TIME, DEFAULT_MIN_TIME } from '../../modules/mock'
+import { useAppDispatch, useAppSelector } from '../../modules/migrationMethodsHooks'
+import { IS_TAURI } from '../../modules/migrationMethodsTauriConfig'
+import { DEFAULT_MAX_TIME, DEFAULT_MIN_TIME } from '../../modules/migrationMethodsMock'
 import {
   deleteMethod,
   getMethods,
@@ -128,7 +128,7 @@ export const MigrationMethodsPage: FC = () => {
 
       <div className="control-card search-panel">
         <div className="search-panel-grid">
-          <TimeRangeFilter
+          <MigrationMethodTimeFilter
             minTime={filters.minTime}
             maxTime={filters.maxTime}
             setMinTime={(value) => dispatch(setMinTime(value))}
@@ -137,7 +137,7 @@ export const MigrationMethodsPage: FC = () => {
             loading={loading}
           />
 
-          <ImageSearch
+          <MigrationMethodImageSearch
             ready={imageSearch.ready}
             progress={imageSearch.progress}
             imageUrl={imageSearch.imageUrl}
@@ -168,7 +168,7 @@ export const MigrationMethodsPage: FC = () => {
           <GridSkeleton />
         ) : visibleMethods.length ? (
           visibleMethods.map((method) => (
-            <MethodCard
+            <MigrationMethodCard
               key={method.id}
               {...method}
               score={'score' in method && typeof method.score === 'number' ? method.score : undefined}

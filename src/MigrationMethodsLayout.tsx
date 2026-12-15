@@ -1,16 +1,16 @@
 import { useEffect, useRef, type FC } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 
-import { BottomNav } from './components/BottomNav/BottomNav'
-import { SiteHeader } from './components/SiteHeader/SiteHeader'
-import { useAppDispatch, useAppSelector } from './modules/hooks'
-import { IS_TAURI } from './modules/tauriConfig'
+import { MigrationMethodsNavigation } from './components/MigrationMethodsNavigation/MigrationMethodsNavigation'
+import { MigrationMethodsHeader } from './components/MigrationMethodsHeader/MigrationMethodsHeader'
+import { useAppDispatch, useAppSelector } from './modules/migrationMethodsHooks'
+import { IS_TAURI } from './modules/migrationMethodsTauriConfig'
 import { ROUTES } from './Routes'
 import { getFeedMethod } from './slices/methodsSlice'
-import './AppLayout.css'
+import './MigrationMethodsLayout.css'
 import './styles/desktop-site.css'
 
-export const AppLayout: FC = () => {
+export const MigrationMethodsLayout: FC = () => {
   const location = useLocation()
   const isLightTheme = !location.pathname.startsWith(ROUTES.FEED)
   const dispatch = useAppDispatch()
@@ -32,7 +32,7 @@ export const AppLayout: FC = () => {
     <main
       className={`app-viewport ${isLightTheme ? 'theme-light' : ''} ${IS_TAURI ? 'site-mode' : ''}`}
     >
-      {IS_TAURI ? <SiteHeader /> : null}
+      {IS_TAURI ? <MigrationMethodsHeader /> : null}
       {IS_TAURI ? (
         <div className="site-content">
           <Outlet />
@@ -40,7 +40,7 @@ export const AppLayout: FC = () => {
       ) : (
         <Outlet />
       )}
-      {IS_TAURI ? null : <BottomNav />}
+      {IS_TAURI ? null : <MigrationMethodsNavigation />}
     </main>
   )
 }

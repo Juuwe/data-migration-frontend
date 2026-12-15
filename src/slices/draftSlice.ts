@@ -1,9 +1,9 @@
 import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit'
 
 import { api } from '../api'
-import { toMigrationMethod } from '../modules/adapters'
-import { getHttpStatus, getRequestErrorMessage } from '../modules/apiError'
-import type { MigrationMethod } from '../modules/types'
+import { toMigrationMethod } from '../modules/migrationMethodAdapters'
+import { getHttpStatus, getRequestErrorMessage } from '../modules/migrationMethodApiError'
+import type { MigrationMethod } from '../modules/migrationMethodTypes'
 
 interface DraftState {
   draft: MigrationMethod | null

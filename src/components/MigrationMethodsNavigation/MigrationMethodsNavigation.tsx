@@ -1,16 +1,16 @@
 import type { FC } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 
-import { logoutRequest } from '../../modules/authApi'
-import { clearSession, getAccessToken } from '../../modules/authStorage'
-import { formatTimeParam } from '../../modules/filters'
-import { useAppDispatch, useAppSelector } from '../../modules/hooks'
+import { logoutRequest } from '../../modules/migrationMethodAuthApi'
+import { clearSession, getAccessToken } from '../../modules/migrationMethodAuthStorage'
+import { formatTimeParam } from '../../modules/migrationMethodFilters'
+import { useAppDispatch, useAppSelector } from '../../modules/migrationMethodsHooks'
 import { ROUTES, ROUTE_LABELS } from '../../Routes'
-import { IS_TAURI } from '../../modules/tauriConfig'
+import { IS_TAURI } from '../../modules/migrationMethodsTauriConfig'
 import { clearDraft } from '../../slices/draftSlice'
 import { resetFeed, resetFilters } from '../../slices/methodsSlice'
 import { clearUser, setAuthLoading } from '../../slices/userSlice'
-import './BottomNav.css'
+import './MigrationMethodsNavigation.css'
 
 interface NavItem {
   key: 'FEED' | 'ADD' | 'GRID' | 'LOGIN'
@@ -19,7 +19,7 @@ interface NavItem {
   active: boolean
 }
 
-export const BottomNav: FC = () => {
+export const MigrationMethodsNavigation: FC = () => {
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
   const location = useLocation()

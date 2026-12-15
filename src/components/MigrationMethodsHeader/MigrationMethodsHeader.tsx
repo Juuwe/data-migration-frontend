@@ -2,10 +2,10 @@ import type { FC } from 'react'
 import { Link } from 'react-router-dom'
 
 import { ROUTES } from '../../Routes'
-import './SiteHeader.css'
+import './MigrationMethodsHeader.css'
 
 // Верхняя навигация классического сайта — показывается только в нативном клиенте.
-export const SiteHeader: FC = () => (
+export const MigrationMethodsHeader: FC = () => (
   <header className="site-header">
     <div className="site-header-inner">
       <Link to={ROUTES.GRID} className="site-brand">

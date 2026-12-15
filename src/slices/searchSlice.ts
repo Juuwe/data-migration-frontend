@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit'
 
-import { requestTextEmbeddings } from '../modules/searchWorker'
+import { requestTextEmbeddings } from '../modules/migrationMethodSearchWorker'
 import type { RootState } from '../store'
 
 export interface TextEmbedding {
