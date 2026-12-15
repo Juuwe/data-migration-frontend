@@ -69,7 +69,7 @@ const getWorker = (): Worker => {
 }
 
 // Текстовые эмбеддинги считаются только для тех описаний, которых ещё нет в Redux.
-export const requestTextEmbeddings = (
+export const requestMigrationMethodTextEmbeddings = (
   methodDescriptions: SearchItem[],
   onProgress: (progress: number) => void,
 ): Promise<Record<number, number[]>> =>
@@ -79,7 +79,7 @@ export const requestTextEmbeddings = (
   })
 
 // Эмбеддинг картинки считается заново на каждый запрос.
-export const requestImageEmbedding = (file: File): Promise<number[]> =>
+export const requestMigrationMethodImageEmbedding = (file: File): Promise<number[]> =>
   new Promise((resolve, reject) => {
     imageRequest = { resolve, reject }
     getWorker().postMessage({ type: 'image', data: file })
