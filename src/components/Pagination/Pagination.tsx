@@ -17,16 +17,16 @@ const pageItems = (currentPage: number, totalPages: number): PageItem[] => {
     return Array.from({ length: totalPages }, (_, index) => index + 1)
   }
 
-  const items: PageItem[] = [1]
+  const paginationItems: PageItem[] = [1]
   const start = Math.max(2, currentPage - 1)
   const end = Math.min(totalPages - 1, currentPage + 1)
 
-  if (start > 2) items.push('ellipsis')
-  for (let page = start; page <= end; page += 1) items.push(page)
-  if (end < totalPages - 1) items.push('ellipsis')
-  items.push(totalPages)
+  if (start > 2) paginationItems.push('ellipsis')
+  for (let page = start; page <= end; page += 1) paginationItems.push(page)
+  if (end < totalPages - 1) paginationItems.push('ellipsis')
+  paginationItems.push(totalPages)
 
-  return items
+  return paginationItems
 }
 
 export const Pagination: FC<Props> = ({
@@ -56,17 +56,17 @@ export const Pagination: FC<Props> = ({
         disabled={disabled || currentPage === 1}
       />
 
-      {pageItems(currentPage, totalPages).map((item, index) =>
-        item === 'ellipsis' ? (
+      {pageItems(currentPage, totalPages).map((pageItem, index) =>
+        pageItem === 'ellipsis' ? (
           <BootstrapPagination.Ellipsis key={`ellipsis-${index}`} disabled />
         ) : (
           <BootstrapPagination.Item
-            key={item}
-            active={item === currentPage}
+            key={pageItem}
+            active={pageItem === currentPage}
             disabled={disabled}
-            onClick={() => goTo(item)}
+            onClick={() => goTo(pageItem)}
           >
-            {item}
+            {pageItem}
           </BootstrapPagination.Item>
         ),
       )}

@@ -70,12 +70,12 @@ const getWorker = (): Worker => {
 
 // Текстовые эмбеддинги считаются только для тех описаний, которых ещё нет в Redux.
 export const requestTextEmbeddings = (
-  items: SearchItem[],
+  methodDescriptions: SearchItem[],
   onProgress: (progress: number) => void,
 ): Promise<Record<number, number[]>> =>
   new Promise((resolve, reject) => {
     textRequest = { resolve, reject, onProgress }
-    getWorker().postMessage({ type: 'init', data: items })
+    getWorker().postMessage({ type: 'init', data: methodDescriptions })
   })
 
 // Эмбеддинг картинки считается заново на каждый запрос.
